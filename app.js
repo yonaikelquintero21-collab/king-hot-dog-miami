@@ -613,6 +613,7 @@ function applyLanguage(lang) {
   renderMenu();
   updateZoneDisplay();
   updateCateringQuote();
+  updateTuesdayCountdown();
 }
 
 document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -634,9 +635,31 @@ function initCheeseShreds() {
   layer.innerHTML = shreds.join('');
 }
 
+/* Dynamic Tuesday Countdown Status */
+function updateTuesdayCountdown() {
+  const el = document.getElementById('tuesdayStatus');
+  if (!el) return;
+  const day = new Date().getDay();
+  const diff = (2 - day + 7) % 7;
+  if (currentLang === 'es') {
+    el.textContent = diff === 0
+      ? '¡Hoy es martes! Ya está activo desde las 6 PM.'
+      : diff === 1
+        ? 'Es mañana. Ve armando el plan.'
+        : `Faltan ${diff} días. Ve armando el plan.`;
+  } else {
+    el.textContent = diff === 0
+      ? "It's Tuesday! The deal is on from 6 PM."
+      : diff === 1
+        ? "It's tomorrow. Start making plans."
+        : `${diff} days to go. Start making plans.`;
+  }
+}
+
 /* Initial Boot */
 initCheeseShreds();
 highlightToday();
+updateTuesdayCountdown();
 renderMenu();
 renderZones();
 updateZoneDisplay();

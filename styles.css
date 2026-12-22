@@ -1777,13 +1777,13 @@ button {
 .tuesday-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.25rem;
+  gap: 3rem;
   align-items: center;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 768px) {
   .tuesday-grid {
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.15fr 1fr;
   }
 }
 
@@ -1798,6 +1798,8 @@ button {
   background: var(--color-van);
   clip-path: polygon(2% 12%, 98% 0%, 100% 70%, 96% 100%, 4% 92%, 0% 40%);
   transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tuesday-eyebrow {
@@ -1806,13 +1808,18 @@ button {
   font-size: clamp(2.6rem, 8vw, 5rem);
   font-style: italic;
   color: var(--color-mustard);
-  transform: rotate(-2deg);
+  transform: rotate(-2deg) translateY(60px);
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms, transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms;
 }
 
 .tuesday-title {
   margin-top: 1.5rem;
   font-size: clamp(1.6rem, 4vw, 2.4rem);
   color: var(--color-van-deep);
+  transform: translateY(60px);
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms, transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms;
 }
 
 .tuesday-list {
@@ -1824,6 +1831,9 @@ button {
   color: var(--color-van-ink);
   display: grid;
   gap: 0.25rem;
+  transform: translateY(60px);
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms, transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms;
 }
 
 .tuesday-price-row {
@@ -1831,37 +1841,92 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .tuesday-price-badge {
   display: inline-block;
-  transform: rotate(-6deg);
+  transform: scale(2.6) rotate(-18deg);
+  opacity: 0;
   border-radius: 1rem;
   background: var(--color-van);
   padding: 0.75rem 1.25rem;
   font-size: clamp(3rem, 9vw, 4.6rem);
   color: var(--color-mustard);
   box-shadow: 0 8px 0 var(--color-van-ink);
+  transition: opacity 400ms ease 700ms, transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 700ms;
 }
 
 .tuesday-status {
   display: inline-block;
-  max-width: 24ch;
+  max-width: 22ch;
   font-weight: 700;
-  font-size: 0.95rem;
-  color: rgba(58, 7, 9, 0.85);
+  font-size: 1rem;
+  color: rgba(58, 7, 9, 0.8);
 }
 
 .tuesday-flyer {
   position: relative;
-  border-radius: 16px;
-  border: 4px solid #fff;
-  box-shadow: 0 24px 40px -16px rgba(58, 7, 9, 0.45);
-  overflow: hidden;
   max-width: 420px;
   margin-inline: auto;
-  transform: rotate(1.5deg);
+  opacity: 0;
+  transform: rotate(14deg) translateY(80px);
+  transition: opacity 800ms ease 200ms, transform 1100ms cubic-bezier(0.22, 1.35, 0.36, 1) 200ms;
+}
+
+.tuesday-flyer img {
+  width: 100%;
+  border-radius: 0.375rem;
+  box-shadow: 0 24px 40px -14px rgba(58, 7, 9, 0.55);
+}
+
+.tuesday-tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 246, 227, 0.75);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+.tuesday-grid.is-visible {
+  animation: tuesdayThud 300ms linear 1150ms 1;
+}
+
+.tuesday-grid.is-visible .tuesday-brush {
+  transform: scaleX(1);
+}
+
+.tuesday-grid.is-visible .tuesday-eyebrow {
+  opacity: 1;
+  transform: rotate(-2deg) translateY(0);
+}
+
+.tuesday-grid.is-visible .tuesday-title,
+.tuesday-grid.is-visible .tuesday-list {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tuesday-grid.is-visible .tuesday-price-badge {
+  opacity: 1;
+  transform: rotate(-6deg) scale(1);
+}
+
+.tuesday-grid.is-visible .tuesday-flyer {
+  opacity: 1;
+  transform: rotate(4deg) translateY(0);
+}
+
+@keyframes tuesdayThud {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
 }
 
 /* ==========================================================================
