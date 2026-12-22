@@ -429,8 +429,8 @@ function renderMenu() {
             <p>${desc}</p>
             <div class="menu-price-row">
               <div class="price-truck">
-                <strong>${item.price}</strong>
                 <span>${truckLabel}</span>
+                <strong>${item.price}</strong>
               </div>
               <div class="price-apps">
                 <div>${appsLabel}</div>

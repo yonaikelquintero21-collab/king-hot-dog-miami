@@ -34,7 +34,7 @@
 html {
   background: var(--color-sun);
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 64px;
 }
 
 body {
@@ -1416,7 +1416,7 @@ button {
 .steel {
   position: relative;
   overflow: hidden;
-  padding-block: 3.25rem 4.5rem;
+  padding-block: 2.25rem 3.5rem;
   background:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, rgba(0, 0, 0, 0.025) 2px 5px),
     linear-gradient(#e9ecef 0%, #cfd4d9 55%, #bfc5cb 100%);
@@ -1465,7 +1465,7 @@ button {
 .app-pill--dd { background: #eb1700; }
 
 .menu-tabs {
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -1526,7 +1526,7 @@ button {
 /* Full-bleed Metallic Kitchen Rail */
 .rail-stage {
   position: relative;
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
 }
 
 .rail {
@@ -1546,11 +1546,18 @@ button {
   gap: 1.25rem;
   overflow-x: auto;
   padding-top: 22px;
-  padding-bottom: 2.25rem;
-  padding-left: max(20px, calc((100vw - 1200px) / 2 + 20px));
-  padding-right: max(20px, calc((100vw - 1200px) / 2 + 20px));
+  padding-bottom: 1.75rem;
+  padding-left: 20px;
+  padding-right: 20px;
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
+}
+
+@media (min-width: 1200px) {
+  .ticket-track {
+    padding-left: calc(50vw - 580px);
+    padding-right: calc(50vw - 580px);
+  }
 }
 
 .ticket-track::-webkit-scrollbar {
