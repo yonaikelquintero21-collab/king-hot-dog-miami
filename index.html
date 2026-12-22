@@ -61,7 +61,7 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero Section (#top) -->
   <section id="top" class="hero">
     <div class="hero-watermark" aria-hidden="true">MIAMI</div>
     <svg class="hero-skyline" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
@@ -70,7 +70,7 @@
 
     <div class="container hero-grid">
       <div class="hero-visual">
-        <div class="hero-sun-disc" aria-hidden="true"></div>
+        <div class="sunset" aria-hidden="true"></div>
         <span class="sparkle sparkle--1" aria-hidden="true">✦</span>
         <span class="sparkle sparkle--2" aria-hidden="true">✦</span>
         <span class="sparkle sparkle--3" aria-hidden="true">✦</span>
@@ -101,16 +101,14 @@
       </div>
     </div>
 
-    <div class="hero-road" aria-hidden="true">
-      <div class="hero-road-dashes"></div>
-    </div>
+    <div class="road" aria-hidden="true"></div>
   </section>
 
   <!-- Daily Promo (#combo) -->
   <section id="combo" class="section-cream">
     <div class="container combo-grid">
-      <div class="combo-copy">
-        <span class="eyebrow eyebrow--gold" data-i18n="comboEyebrow">LA PROMO DE TODOS LOS DÍAS</span>
+      <div class="combo-copy" data-reveal>
+        <span class="eyebrow eyebrow--dark" data-i18n="comboEyebrow">LA PROMO DE TODOS LOS DÍAS</span>
         <h2 class="h-display section-h2" data-i18n="comboTitle">2 PERRITOS + REFRESCO</h2>
         <p data-i18n="comboDesc">
           Dos perritos venezolanos con todo (repollo, papitas al hilo, salsas y su quesito llanero) y un refresco de lata. Todos los días que abrimos, sin cupón y sin letra pequeña.
@@ -130,8 +128,9 @@
         </div>
       </div>
 
-      <div class="combo-visual">
-        <div class="price-seal">
+      <div class="combo-visual" data-reveal>
+        <div class="rays" aria-hidden="true"></div>
+        <div class="seal">
           <strong>$10</strong>
           <span data-i18n="sealDays">TODOS LOS DÍAS</span>
         </div>
@@ -142,16 +141,27 @@
     </div>
   </section>
 
-  <!-- Brand Story & Timeline -->
-  <section class="section-van">
+  <!-- Brand Story & Timeline (#pioneros) -->
+  <section id="pioneros" class="section-van">
     <div class="container">
-      <span class="eyebrow eyebrow--gold" data-i18n="storyEyebrow">LOS #1 DE MIAMI</span>
-      <h2 class="h-display section-h2" data-i18n="storyTitle">LOS CREADORES DE LA VAN DEL PERRERO</h2>
-      <p class="story-intro" data-i18n="storyIntro">
-        Antes de King Hot Dog, si querías un perro venezolano tenías que ir a buscarlo. Gerardo fue de los primeros en montar el carrito en una van y llevarlo a tu casa, a tu oficina o a donde estuvieras. Hoy esa idea tiene nombre: la van del perrero. Y la crearon ellos.
-      </p>
+      <div class="story-header" data-reveal>
+        <p class="eyebrow" style="color: var(--color-crown); padding-inline: 0;">
+          <svg viewBox="0 0 64 44" style="height: 20px; width: auto;" aria-hidden="true">
+            <path d="M4 14 L18 26 L32 6 L46 26 L60 14 L54 40 L10 40 Z" fill="#f2b11c" stroke="#9a6409" stroke-width="2.5" stroke-linejoin="round" />
+            <circle cx="4" cy="12" r="4" fill="#f2b11c" stroke="#9a6409" stroke-width="2" />
+            <circle cx="32" cy="5" r="4" fill="#f2b11c" stroke="#9a6409" stroke-width="2" />
+            <circle cx="60" cy="12" r="4" fill="#f2b11c" stroke="#9a6409" stroke-width="2" />
+            <circle cx="32" cy="30" r="4.5" fill="#1d3f95" />
+          </svg>
+          <span data-i18n="storyEyebrow">LOS #1 DE MIAMI</span>
+        </p>
+        <h2 class="h-display section-h2" data-i18n="storyTitle">LOS CREADORES DE LA VAN DEL PERRERO</h2>
+        <p class="story-intro" data-i18n="storyIntro">
+          Antes de King Hot Dog, si querías un perro venezolano tenías que ir a buscarlo. Gerardo fue de los primeros en montar el carrito en una van y llevarlo a tu casa, a tu oficina o a donde estuvieras. Hoy esa idea tiene nombre: la van del perrero. Y la crearon ellos.
+        </p>
+      </div>
 
-      <div class="timeline-grid">
+      <div class="timeline-grid" data-reveal>
         <article class="timeline-card">
           <span class="timeline-date">JUL 2025</span>
           <h3 data-i18n="tl1Title">SALE LA PRIMERA VAN DEL PERRERO</h3>
@@ -184,7 +194,7 @@
         </article>
       </div>
 
-      <div class="stats-bar">
+      <div class="stats-bar" data-reveal>
         <div class="stat-item">
           <strong>#1</strong>
           <span data-i18n="stat1">perros callejeros de Miami</span>
@@ -208,16 +218,16 @@
   <!-- Anatomy (#perro) -->
   <section id="perro" class="section-cream">
     <div class="container">
-      <div class="anatomy-header">
-        <span class="eyebrow eyebrow--dark" data-i18n="anatEyebrow">ANATOMÍA DE UN PERRO DE LA CALLE</span>
+      <div class="anatomy-header" data-reveal>
+        <span class="eyebrow" style="color: var(--color-van);" data-i18n="anatEyebrow">ANATOMÍA DE UN PERRO DE LA CALLE</span>
         <h2 class="h-display section-h2" data-i18n="anatTitle">ASÍ SE ARMA UN PERRO VENEZOLANO</h2>
         <p data-i18n="anatDesc">
           En Venezuela el perro no se come con dos ingredientes. Se arma en capas, como en los carritos de la calle, hasta que no cabe una papita más. Este es uno de los nuestros, recién hecho en el truck.
         </p>
       </div>
 
-      <div class="anatomy-stage">
-        <div class="anatomy-img-wrap">
+      <div class="anatomy-stage" data-reveal>
+        <div class="anatomy-photo-box">
           <img src="./img/perro-real.webp" alt="Anatomía de un perro caliente venezolano de King Hot Dog" loading="lazy" />
         </div>
         <div class="anatomy-callouts">
@@ -232,10 +242,10 @@
     </div>
   </section>
 
-  <!-- Menu (#menu) -->
-  <section id="menu" class="section-cream menu-section">
+  <!-- Menu (#menu — Brushed Stainless Steel & Kitchen Order Tickets) -->
+  <section id="menu" class="steel">
     <div class="container">
-      <div class="menu-top">
+      <div class="menu-top" data-reveal>
         <div>
           <span class="eyebrow eyebrow--gold" data-i18n="menuEyebrow">EL MENÚ DEL TRUCK</span>
           <h2 class="h-display section-h2" data-i18n="menuTitle">CERO PRECIOS LOCOS</h2>
@@ -250,7 +260,7 @@
         </div>
       </div>
 
-      <div class="menu-controls">
+      <div class="menu-controls" data-reveal>
         <div class="menu-tabs" id="menuTabs" role="tablist">
           <button type="button" class="menu-tab is-active" data-cat="all" data-i18n="catAll">Todo</button>
           <button type="button" class="menu-tab" data-cat="combos" data-i18n="catCombos">Combos</button>
@@ -266,7 +276,8 @@
         </div>
       </div>
 
-      <div class="menu-grid" id="menuGrid"></div>
+      <div class="rail" aria-hidden="true"></div>
+      <div class="ticket-track" id="menuGrid"></div>
 
       <div class="drinks-banner" data-i18n="drinksBanner">
         Bebidas · $2–3 · Frescolita, Maltín Polar, Coca-Cola, Fanta y Sprite · Chicha venezolana 16 oz
@@ -277,7 +288,7 @@
   <!-- Tuesday Promo -->
   <section class="section-sun">
     <div class="container tuesday-grid">
-      <div>
+      <div data-reveal>
         <span class="eyebrow eyebrow--dark" data-i18n="tueEyebrow">TODOS LOS MARTES</span>
         <h2 class="h-display section-h2" data-i18n="tueTitle">¿VAS A PELAR ESA GANGA?</h2>
         <p style="font-size: 1.15rem; font-weight: 600; margin: 0.9rem 0 0;" data-i18n="tueDesc">
@@ -290,23 +301,32 @@
         </div>
       </div>
 
-      <div class="tuesday-flyer">
+      <div class="tuesday-flyer" data-reveal>
         <img src="./img/martes.webp" alt="Promo de los martes King Hot Dog" loading="lazy" />
       </div>
     </div>
   </section>
 
-  <!-- Founder & Google Reviews -->
-  <section class="section-cream">
+  <!-- Founder (#rey) & Google Reviews -->
+  <section id="rey" class="section-cream">
     <div class="container">
       <div class="founder-grid">
-        <div class="founder-photo-card">
-          <img src="./img/gerardo.webp" alt="Gerardo Garay el perrero de King Hot Dog" loading="lazy" />
-          <span class="founder-caption" data-i18n="founderBadge">Gerardo · el perrero</span>
+        <div class="polaroid-wrap" data-reveal>
+          <svg viewBox="0 0 64 44" class="founder-crown" aria-hidden="true">
+            <path d="M4 14 L18 26 L32 6 L46 26 L60 14 L54 40 L10 40 Z" fill="#f2b11c" stroke="#9a6409" stroke-width="2.5" stroke-linejoin="round" />
+            <circle cx="4" cy="12" r="4" fill="#f2b11c" stroke="#9a6409" stroke-width="2" />
+            <circle cx="32" cy="5" r="4" fill="#f2b11c" stroke="#9a6409" stroke-width="2" />
+            <circle cx="60" cy="12" r="4" fill="#f2b11c" stroke="#9a6409" stroke-width="2" />
+            <circle cx="32" cy="30" r="4.5" fill="#1d3f95" />
+          </svg>
+          <figure class="polaroid">
+            <img src="./img/gerardo.webp" alt="Gerardo con una bandeja de perros frente a la van del perrero" loading="lazy" />
+            <figcaption data-i18n="founderBadge">Gerardo · el perrero</figcaption>
+          </figure>
         </div>
-        <div>
+        <div data-reveal>
           <span class="eyebrow eyebrow--gold" data-i18n="founderEyebrow">EL REY DETRÁS DE LA VAN</span>
-          <h2 class="h-display section-h2" data-i18n="founderTitle">HECHO POR VENEZOLANOS, COMO EN LA CALLE</h2>
+          <h2 class="h-display section-h2" data-i18n="founderTitle">HECHO POR VENEZOLANOS, <span class="brush">COMO EN LA CALLE</span></h2>
           <p style="font-size: 1.06rem; margin: 1rem 0 0;" data-i18n="founderStory">
             Gerardo Garay salió de Yaracuy, Venezuela con una receta callejera en la cabeza y las ganas de no dejar morir el sabor de su tierra en Miami. Empezó llevando el carrito en una van hasta la puerta de la gente, y hoy su equipo sigue armando cada perro al momento, con repollo picadito, papitas al hilo, salsas de la casa y queso llanero rallado encima.
           </p>
@@ -316,12 +336,12 @@
         </div>
       </div>
 
-      <div class="reviews-header">
+      <div class="reviews-header" data-reveal>
         <h2 class="h-display section-h2" data-i18n="reviewsTitle">36 RESEÑAS EN GOOGLE. LAS 36, DE 5 ESTRELLAS.</h2>
         <p data-i18n="reviewsSub">Y el King le respondió a cada una.</p>
       </div>
 
-      <div class="reviews-grid">
+      <div class="reviews-grid" data-reveal>
         <article class="review-card">
           <div class="review-top">
             <span class="review-author">Solange H.</span>
@@ -379,94 +399,91 @@
     </div>
   </section>
 
-  <!-- Telemundo & Delivery Zones (#telemundo & #llegamos) -->
-  <section class="section-asphalt">
-    <div class="container">
-      <!-- Telemundo -->
-      <div id="telemundo" class="telemundo-grid">
-        <div>
-          <div class="video-frame">
+  <!-- Telemundo (#telemundo — Studio TV) -->
+  <section id="telemundo" class="studio">
+    <div class="container telemundo-grid">
+      <div data-reveal>
+        <div class="tv-bezel">
+          <div class="tv-screen">
             <video id="telemundoVideo" poster="./img/telemundo-set.webp" playsinline preload="metadata">
               <source src="./video/telemundo-carlitos.mp4" type="video/mp4" />
             </video>
-            <div class="video-badge">EN EL SET · KHD · EN CASA CON TELEMUNDO · Agosto 2026</div>
+            <div class="scanlines" aria-hidden="true"></div>
+            <span class="live-badge"><span class="live-dot"></span>EN EL SET · KHD</span>
+            <div class="lower-third">EN CASA CON TELEMUNDO · King Hot Dog le dio de comer a todo el equipo · Agosto 2026</div>
           </div>
-        </div>
-        <div>
-          <span class="eyebrow eyebrow--gold" data-i18n="teleEyebrow">VISTO EN TELEMUNDO</span>
-          <h2 class="h-display section-h2" data-i18n="teleTitle">HASTA EN TELEMUNDO COMIERON PERROS DEL KING</h2>
-          <p style="margin: 1rem 0 0; color: rgba(255, 246, 227, 0.88);" data-i18n="teleDesc">
-            King Hot Dog le dio de comer a todo el equipo de En Casa con Telemundo en agosto de 2026.
-          </p>
-          <blockquote class="telemundo-quote" data-i18n="teleQuote">
-            “¡Esto sabe literalmente a la calle de Venezuela! No quedó ni un perro en la bandeja.” — Carlitos, En Casa con Telemundo
-          </blockquote>
-          <button type="button" class="btn btn--gold" id="playTelemundoBtn" style="margin-top: 1.25rem;" data-i18n="teleBtn">
-            🔊 Ver el video de Telemundo con sonido
-          </button>
         </div>
       </div>
 
-      <!-- Delivery Zones -->
-      <div id="llegamos" class="zones-grid">
-        <div>
-          <span class="eyebrow eyebrow--outline" data-i18n="zonesEyebrow">LLEGAMOS A TI · CASA, NEGOCIO, OFICINA, DONDE ESTÉS</span>
-          <h2 class="h-display section-h2" data-i18n="zonesTitle">¿LLEGAMOS A TU CASA?</h2>
-          <input type="text" class="zone-search" id="zoneSearch" placeholder="Escribe tu zona…" aria-label="Buscar zona de entrega" />
+      <div data-reveal>
+        <span class="eyebrow eyebrow--gold" data-i18n="teleEyebrow">VISTO EN TELEMUNDO</span>
+        <h2 class="h-display section-h2" data-i18n="teleTitle">HASTA EN TELEMUNDO COMIERON PERROS DEL KING</h2>
+        <p style="margin: 1rem 0 0; color: rgba(255, 246, 227, 0.88);" data-i18n="teleDesc">
+          King Hot Dog le dio de comer a todo el equipo de En Casa con Telemundo en agosto de 2026.
+        </p>
+        <blockquote class="telemundo-quote" data-i18n="teleQuote">
+          “¡Esto sabe literalmente a la calle de Venezuela! No quedó ni un perro en la bandeja.” — Carlitos, En Casa con Telemundo
+        </blockquote>
+        <button type="button" class="btn btn--gold" id="playTelemundoBtn" style="margin-top: 1.25rem;" data-i18n="teleBtn">
+          🔊 Ver el video de Telemundo con sonido
+        </button>
+      </div>
+    </div>
+  </section>
 
-          <div class="zone-pills" id="zonePills"></div>
+  <!-- Delivery Zones (#llegamos) -->
+  <section id="llegamos" class="reach">
+    <div class="container zones-grid">
+      <div data-reveal>
+        <span class="eyebrow" style="color: var(--color-crown); padding-inline: 0;" data-i18n="zonesEyebrow">LLEGAMOS A TI · CASA, NEGOCIO, OFICINA, DONDE ESTÉS</span>
+        <h2 class="h-display section-h2" data-i18n="zonesTitle">¿LLEGAMOS A TU CASA?</h2>
+        <p style="color: rgba(255, 246, 227, 0.8); max-width: 44ch; margin: 0.75rem 0 0;" data-i18n="zonesSub">
+          No tienes que buscarnos. Dinos dónde estás y la van del perrero sale para allá, con delivery free. Y si la ves en la calle, párala. Toca tu zona:
+        </p>
+        <input type="text" class="zone-search" id="zoneSearch" placeholder="Escribe tu zona…" aria-label="Buscar zona de entrega" />
 
-          <div class="zone-result-box" id="zoneResultBox">
-            <div>
-              <div class="zone-result-title" id="zoneResultTitle">¡SÍ LLEGAMOS!</div>
-              <div class="zone-result-meta" id="zoneResultMeta">Doral · aprox. 49 min desde Cutler Bay (20 mi)</div>
-            </div>
-            <a href="https://wa.me/16452342162?text=Hola%20King%20Hot%20Dog%2C%20quiero%20pedir%20a%20Doral" target="_blank" rel="noopener noreferrer" class="btn btn--gold" id="zoneWaBtn">Pedir a Doral</a>
+        <div class="zone-pills" id="zonePills"></div>
+
+        <div class="zone-result-box" id="zoneResultBox">
+          <div>
+            <div class="zone-result-title" id="zoneResultTitle">¡SÍ LLEGAMOS!</div>
+            <div class="zone-result-meta" id="zoneResultMeta">Doral · aprox. 49 min desde Cutler Bay (20 mi)</div>
           </div>
+          <a href="https://wa.me/16452342162?text=Hola%20King%20Hot%20Dog%2C%20quiero%20pedir%20a%20Doral" target="_blank" rel="noopener noreferrer" class="btn btn--gold" id="zoneWaBtn">Pedir a Doral</a>
         </div>
+      </div>
 
-        <div class="miami-map-card">
-          <svg viewBox="0 0 360 400" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa de cobertura en Miami-Dade">
-            <rect width="360" height="400" rx="14" fill="#181414" />
-            <!-- Biscayne Bay Water -->
-            <path d="M265 0H360V400H210C220 350 245 310 255 250C265 190 270 110 265 0Z" fill="#182a3b" />
-            <!-- Roads -->
-            <path d="M70 370L135 285L175 215L210 130L235 45" stroke="#473c3c" stroke-width="5" fill="none" stroke-linecap="round" />
-            <path d="M40 165H260" stroke="#473c3c" stroke-width="4" fill="none" />
-            <path d="M55 250H250" stroke="#473c3c" stroke-width="3" fill="none" />
-            <!-- Active Route Line -->
-            <line id="mapRouteLine" x1="145" y1="305" x2="120" y2="115" stroke="#f2b11c" stroke-width="3" stroke-dasharray="6 5" />
-            <!-- Base Pin: Cutler Bay -->
-            <circle cx="145" cy="305" r="10" fill="#a3191b" stroke="#fff6e3" stroke-width="2.5" />
-            <text x="160" y="309" fill="#fff6e3" font-family="League Spartan, sans-serif" font-weight="800" font-size="11">BASE · CUTLER BAY</text>
-            <!-- Target Pin -->
-            <circle id="mapTargetPin" cx="120" cy="115" r="9" fill="#f2b11c" stroke="#3a0709" stroke-width="2.5" />
-            <text id="mapTargetLabel" x="134" y="119" fill="#f8c51f" font-family="League Spartan, sans-serif" font-weight="800" font-size="12">DORAL</text>
-          </svg>
-          <div class="miami-map-caption" data-i18n="mapCaption">Mapa de Miami-Dade · Salimos desde Cutler Bay hacia todo el condado</div>
-        </div>
+      <div class="miami-map-card" data-reveal>
+        <svg viewBox="0 0 360 400" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa de cobertura en Miami-Dade">
+          <rect width="360" height="400" rx="14" fill="#181414" />
+          <path d="M265 0H360V400H210C220 350 245 310 255 250C265 190 270 110 265 0Z" fill="#182a3b" />
+          <path d="M70 370L135 285L175 215L210 130L235 45" stroke="#473c3c" stroke-width="5" fill="none" stroke-linecap="round" />
+          <path d="M40 165H260" stroke="#473c3c" stroke-width="4" fill="none" />
+          <path d="M55 250H250" stroke="#473c3c" stroke-width="3" fill="none" />
+          <line id="mapRouteLine" class="route" x1="145" y1="305" x2="120" y2="115" stroke="#f2b11c" stroke-width="3.5" stroke-dasharray="6 5" />
+          <circle cx="145" cy="305" r="10" fill="#a3191b" stroke="#fff6e3" stroke-width="2.5" />
+          <text x="160" y="309" fill="#fff6e3" font-family="League Spartan, sans-serif" font-weight="800" font-size="11">BASE · CUTLER BAY</text>
+          <circle id="mapTargetPin" cx="120" cy="115" r="9" fill="#f2b11c" stroke="#3a0709" stroke-width="2.5" />
+          <text id="mapTargetLabel" x="134" y="119" fill="#f8c51f" font-family="League Spartan, sans-serif" font-weight="800" font-size="12">DORAL</text>
+        </svg>
+        <div class="miami-map-caption" data-i18n="mapCaption">Mapa de Miami-Dade · Salimos desde Cutler Bay hacia todo el condado</div>
       </div>
     </div>
   </section>
 
   <!-- Catering / Parties (#fiestas) -->
-  <section id="fiestas" class="section-van">
+  <section id="fiestas" class="party">
     <div class="container fiestas-grid">
-      <div class="fiestas-copy">
-        <span class="eyebrow eyebrow--gold" data-i18n="fiestasEyebrow">CATERING · LA VAN VA A TU EVENTO</span>
+      <div class="fiestas-copy" data-reveal>
+        <span class="eyebrow" style="color: var(--color-crown); padding-inline: 0;" data-i18n="fiestasEyebrow">CATERING · LA VAN VA A TU EVENTO</span>
         <h2 class="h-display section-h2" data-i18n="fiestasTitle">PA' LA FIESTA, EL KING</h2>
         <p data-i18n="fiestasDesc">
           Cumpleaños, oficina, quince, playa o torneo: la van del perrero llega a tu evento y arma los perros ahí mismo, calienticos. ¿Es adentro? Montamos estaciones de perros y hamburguesas, cotufas, algodón dulce e inflables. Todos los paquetes incluyen bebidas y delivery free.
         </p>
-        <div class="fiestas-perks">
-          <span class="perk-chip" data-i18n="perk1">🌭 Perros al momento</span>
-          <span class="perk-chip" data-i18n="perk2">🥤 Bebidas incluidas</span>
-          <span class="perk-chip" data-i18n="perk3">🚐 Delivery free</span>
-          <span class="perk-chip" data-i18n="perk4">🍿 Estaciones indoor</span>
-        </div>
+        <div class="hotdog-crowd" id="hotdogCrowd" aria-hidden="true"></div>
       </div>
 
-      <div class="quote-builder">
+      <div class="quote-builder" data-reveal>
         <span class="builder-label" data-i18n="qOccasionLabel">¿QUÉ CELEBRAS?</span>
         <div class="occasion-grid" id="occasionGrid">
           <button type="button" class="occasion-btn is-active" data-occasion="Cumpleaños">🎂 Cumpleaños</button>
@@ -481,7 +498,7 @@
           <label for="guestsSlider" class="builder-label" style="margin: 0;" data-i18n="qGuestsLabel">INVITADOS</label>
           <span class="guests-count" id="guestsCount">40</span>
         </div>
-        <input type="range" id="guestsSlider" class="range-slider" min="10" max="200" step="5" value="40" />
+        <input type="range" id="guestsSlider" class="party-range" min="10" max="200" step="5" value="40" />
         <p class="guests-calc" id="guestsCalc">Calcula unos 80 perros (2 por invitado, siempre hay quien repite).</p>
 
         <div class="builder-inputs">

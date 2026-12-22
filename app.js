@@ -1,5 +1,5 @@
 /* ==========================================================================
-   King Hot Dog Miami — Interactive Logic & ES/EN Localization
+   King Hot Dog Miami — Interactive Logic, Scroll Reveals & ES/EN Localization
    ========================================================================== */
 
 const WA_BASE = 'https://wa.me/16452342162?text=';
@@ -190,7 +190,6 @@ const I18N = {
     tueCta: 'Apártame el combo',
     founderBadge: 'Gerardo · el perrero',
     founderEyebrow: 'EL REY DETRÁS DE LA VAN',
-    founderTitle: 'HECHO POR VENEZOLANOS, COMO EN LA CALLE',
     founderStory: 'Gerardo Garay salió de Yaracuy, Venezuela con una receta callejera en la cabeza y las ganas de no dejar morir el sabor de su tierra en Miami. Empezó llevando el carrito en una van hasta la puerta de la gente, y hoy su equipo sigue armando cada perro al momento, con repollo picadito, papitas al hilo, salsas de la casa y queso llanero rallado encima.',
     founderQuote: '“Aquí no vendemos comida rápida sin alma. Vendemos el perro que te comías saliendo de una fiesta en Venezuela, pero en tu casa en Miami.”',
     reviewsTitle: '36 RESEÑAS EN GOOGLE. LAS 36, DE 5 ESTRELLAS.',
@@ -202,14 +201,11 @@ const I18N = {
     teleBtn: '🔊 Ver el video de Telemundo con sonido',
     zonesEyebrow: 'LLEGAMOS A TI · CASA, NEGOCIO, OFICINA, DONDE ESTÉS',
     zonesTitle: '¿LLEGAMOS A TU CASA?',
+    zonesSub: 'No tienes que buscarnos. Dinos dónde estás y la van del perrero sale para allá, con delivery free. Y si la ves en la calle, párala. Toca tu zona:',
     mapCaption: 'Mapa de Miami-Dade · Salimos desde Cutler Bay hacia todo el condado',
     fiestasEyebrow: 'CATERING · LA VAN VA A TU EVENTO',
     fiestasTitle: "PA' LA FIESTA, EL KING",
     fiestasDesc: 'Cumpleaños, oficina, quince, playa o torneo: la van del perrero llega a tu evento y arma los perros ahí mismo, calienticos. ¿Es adentro? Montamos estaciones de perros y hamburguesas, cotufas, algodón dulce e inflables. Todos los paquetes incluyen bebidas y delivery free.',
-    perk1: '🌭 Perros al momento',
-    perk2: '🥤 Bebidas incluidas',
-    perk3: '🚐 Delivery free',
-    perk4: '🍿 Estaciones indoor',
     qOccasionLabel: '¿QUÉ CELEBRAS?',
     qGuestsLabel: 'INVITADOS',
     qDateLabel: 'FECHA',
@@ -293,7 +289,6 @@ const I18N = {
     tueCta: 'Hold my combo',
     founderBadge: 'Gerardo · the perrero',
     founderEyebrow: 'THE KING BEHIND THE VAN',
-    founderTitle: 'MADE BY VENEZUELANS, STREET STYLE',
     founderStory: 'Gerardo Garay left Yaracuy, Venezuela with a street recipe in mind and a mission to keep his homeland’s flavor alive in Miami. He started bringing the cart inside a van straight to people’s doors, and today his team still builds every dog fresh to order.',
     founderQuote: '“We don’t sell soulless fast food. We sell the hot dog you ate leaving a party in Venezuela, delivered to your home in Miami.”',
     reviewsTitle: '36 GOOGLE REVIEWS. ALL 36 ARE 5 STARS.',
@@ -305,14 +300,11 @@ const I18N = {
     teleBtn: '🔊 Watch Telemundo video with sound',
     zonesEyebrow: 'WE COME TO YOU · HOME, BUSINESS, OFFICE, ANYWHERE',
     zonesTitle: 'DO WE DELIVER TO YOU?',
+    zonesSub: 'No need to hunt us down. Tell us where you are and la van del perrero rolls out with free delivery. Tap your area:',
     mapCaption: 'Miami-Dade Map · Rolling out from Cutler Bay across the county',
     fiestasEyebrow: 'CATERING · THE VAN ROLLS TO YOUR EVENT',
     fiestasTitle: 'FOR THE PARTY, CALL THE KING',
     fiestasDesc: 'Birthdays, office parties, quinceañeras, beach days or tournaments: our van pulls up and builds hot dogs fresh on the spot. Indoor venue? We bring hot dog & burger stations, popcorn, cotton candy, and bounce houses. All packages include drinks & free delivery.',
-    perk1: '🌭 Fresh on-site dogs',
-    perk2: '🥤 Drinks included',
-    perk3: '🚐 Free delivery',
-    perk4: '🍿 Indoor stations',
     qOccasionLabel: 'WHAT ARE YOU CELEBRATING?',
     qGuestsLabel: 'GUESTS',
     qDateLabel: 'DATE',
@@ -348,9 +340,24 @@ const mapRouteLine = document.getElementById('mapRouteLine');
 const guestsSlider = document.getElementById('guestsSlider');
 const guestsCount = document.getElementById('guestsCount');
 const guestsCalc = document.getElementById('guestsCalc');
+const hotdogCrowd = document.getElementById('hotdogCrowd');
 const eventDate = document.getElementById('eventDate');
 const eventZone = document.getElementById('eventZone');
 const cateringWaBtn = document.getElementById('cateringWaBtn');
+
+/* Scroll Reveal Observer */
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
 /* Mobile Menu */
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -370,7 +377,7 @@ function highlightToday() {
   });
 }
 
-/* Render Menu */
+/* Render Kitchen Ticket Menu */
 function renderMenu() {
   const items = currentCategory === 'all'
     ? MENU_ITEMS
@@ -390,26 +397,29 @@ function renderMenu() {
     );
 
     return `
-      <article class="menu-card">
-        <div class="menu-card-top">
-          <span>KING HOT DOG ${item.id}</span>
-          ${badge ? `<span class="menu-badge">${badge}</span>` : ''}
-        </div>
-        <img src="${item.img}" alt="${title}" class="menu-card-img" loading="lazy" />
-        <div class="menu-card-body">
-          <h3>${title}</h3>
-          <p>${desc}</p>
-          <div class="menu-price-row">
-            <div class="price-truck">
-              <strong>${item.price}</strong>
-              <span>${truckLabel}</span>
-            </div>
-            <div class="price-apps">
-              <div>${appsLabel}</div>
-              <s>${item.appPrice}</s>
-            </div>
+      <article class="ticket">
+        <div class="clip" aria-hidden="true"></div>
+        <div class="ticket-paper">
+          <div class="menu-card-top">
+            <span>KING HOT DOG ${item.id}</span>
+            ${badge ? `<span class="menu-badge">${badge}</span>` : ''}
           </div>
-          <a href="${WA_BASE}${waText}" target="_blank" rel="noopener noreferrer" class="btn btn--red menu-order-btn">${orderLabel}</a>
+          <img src="${item.img}" alt="${title}" class="menu-card-img" loading="lazy" />
+          <div class="menu-card-body">
+            <h3>${title}</h3>
+            <p>${desc}</p>
+            <div class="menu-price-row">
+              <div class="price-truck">
+                <strong>${item.price}</strong>
+                <span>${truckLabel}</span>
+              </div>
+              <div class="price-apps">
+                <div>${appsLabel}</div>
+                <s>${item.appPrice}</s>
+              </div>
+            </div>
+            <a href="${WA_BASE}${waText}" target="_blank" rel="noopener noreferrer" class="btn btn--red menu-order-btn">${orderLabel}</a>
+          </div>
         </div>
       </article>
     `;
@@ -425,18 +435,12 @@ menuTabs?.addEventListener('click', (e) => {
   renderMenu();
 });
 
-const CATEGORY_ORDER = ['all', 'combos', 'perros', 'hamburguesas', 'pepitos', 'cachapas', 'picar'];
-function cycleCategory(delta) {
-  const idx = CATEGORY_ORDER.indexOf(currentCategory);
-  const nextIdx = (idx + delta + CATEGORY_ORDER.length) % CATEGORY_ORDER.length;
-  currentCategory = CATEGORY_ORDER[nextIdx];
-  menuTabs.querySelectorAll('.menu-tab').forEach((t) => {
-    t.classList.toggle('is-active', t.dataset.cat === currentCategory);
-  });
-  renderMenu();
-}
-document.getElementById('menuPrev')?.addEventListener('click', () => cycleCategory(-1));
-document.getElementById('menuNext')?.addEventListener('click', () => cycleCategory(1));
+document.getElementById('menuPrev')?.addEventListener('click', () => {
+  menuGrid.scrollBy({ left: -310, behavior: 'smooth' });
+});
+document.getElementById('menuNext')?.addEventListener('click', () => {
+  menuGrid.scrollBy({ left: 310, behavior: 'smooth' });
+});
 
 /* Render Zones */
 function renderZones(filter = '') {
@@ -505,6 +509,11 @@ function updateCateringQuote() {
   guestsCalc.textContent = currentLang === 'es'
     ? `Calcula unos ${dogs} perros (2 por invitado, siempre hay quien repite).`
     : `Estimate about ${dogs} hot dogs (2 per guest, someone always goes for seconds).`;
+
+  const crowdCount = Math.min(24, Math.max(4, Math.round(guests / 8)));
+  hotdogCrowd.innerHTML = Array.from({ length: crowdCount }, (_, i) =>
+    `<span style="animation-delay:${i * 25}ms">🌭</span>`
+  ).join('');
 
   const dateVal = eventDate.value || (currentLang === 'es' ? 'por definir' : 'TBD');
   const zoneVal = eventZone.value.trim() || (currentLang === 'es' ? 'por definir' : 'TBD');
