@@ -1,0 +1,565 @@
+/* ==========================================================================
+   King Hot Dog Miami — Interactive Logic & ES/EN Localization
+   ========================================================================== */
+
+const WA_BASE = 'https://wa.me/16452342162?text=';
+
+const MENU_ITEMS = [
+  {
+    id: '#001',
+    category: 'combos',
+    badgeEs: 'PROMO DIARIA',
+    badgeEn: 'DAILY PROMO',
+    titleEs: 'COMBO 2 PERRITOS + REFRESCO',
+    titleEn: '2 HOT DOGS + SODA COMBO',
+    descEs: 'Dos perritos venezolanos con todo (repollo, papitas al hilo, salsas y queso llanero) + refresco de lata.',
+    descEn: 'Two Venezuelan hot dogs with all the toppings (cabbage, shoestring potatoes, sauces & queso llanero) + canned soda.',
+    price: '$10',
+    appPrice: '$12',
+    img: './img/perros-3.webp'
+  },
+  {
+    id: '#002',
+    category: 'perros',
+    titleEs: 'PERRO ESPECIAL',
+    titleEn: 'SPECIAL HOT DOG',
+    descEs: 'Perro caliente venezolano cargado con pollo o carne, tocineta, repollo, papitas al hilo, salsas y queso llanero.',
+    descEn: 'Loaded Venezuelan hot dog with chicken or beef, bacon, cabbage, shoestring potatoes, house sauces & queso llanero.',
+    price: '$13',
+    appPrice: '$15.60',
+    img: './img/perro-especial.webp'
+  },
+  {
+    id: '#003',
+    category: 'hamburguesas',
+    titleEs: 'HAMBURGUESA',
+    titleEn: 'CLASSIC BURGER',
+    descEs: 'Carne a la plancha, jamón, queso, huevo, tocineta, vegetales frescos, papitas y nuestras salsas callejeras.',
+    descEn: 'Grilled beef patty, ham, cheese, egg, bacon, fresh veggies, crispy potatoes & Venezuelan street sauces.',
+    price: '$13',
+    appPrice: '$15.60',
+    img: './img/burger.webp'
+  },
+  {
+    id: '#004',
+    category: 'hamburguesas',
+    badgeEs: 'PARA LOS VALIENTES',
+    badgeEn: 'FOR THE BRAVE',
+    titleEs: 'HAMBURGUESA ESPECIAL',
+    titleEn: 'SPECIAL BURGER',
+    descEs: 'Doble porción de proteína (carne, pollo y chuleta), queso, jamón, huevo, tocineta y full salsas.',
+    descEn: 'Stacked triple-protein burger (beef, chicken & smoked chop), cheese, ham, egg, bacon & loaded street sauces.',
+    price: '$18',
+    appPrice: '$21.60',
+    img: './img/burger-especial.webp'
+  },
+  {
+    id: '#005',
+    category: 'pepitos',
+    badgeEs: '30 CM',
+    badgeEn: '30 CM',
+    titleEs: 'PEPITO',
+    titleEn: 'VENEZUELAN PEPITO',
+    descEs: 'Pan de 30 cm relleno con carne, pollo o mixto, tocineta, queso fundido, papitas al hilo y salsas de la casa.',
+    descEn: '30 cm crusty sub stuffed with steak, chicken or mixed, bacon, melted cheese, shoestring potatoes & house sauces.',
+    price: '$18',
+    appPrice: '$21.60',
+    img: './img/pepito.webp'
+  },
+  {
+    id: '#006',
+    category: 'cachapas',
+    titleEs: 'CACHAPA DE PURO MAÍZ',
+    titleEn: 'PURE CORN CACHAPA',
+    descEs: 'Masa de maíz tierno 100% natural hecha al momento con abundante queso de mano y mantequilla.',
+    descEn: '100% fresh sweet corn pancake griddled to order, overflowing with soft queso de mano and butter.',
+    price: '$15',
+    appPrice: '$18',
+    img: './img/cachapa-queso.webp'
+  },
+  {
+    id: '#007',
+    category: 'picar',
+    titleEs: 'TEQUEÑOS (6)',
+    titleEn: 'TEQUEÑOS (6 PCS)',
+    descEs: 'Seis deditos de queso blanco envueltos en masa crujiente, doraditos y servidos con salsa tártara o guasacaca.',
+    descEn: 'Six crispy Venezuelan cheese sticks fried golden and served with house tartar or guasacaca dipping sauce.',
+    price: '$10',
+    appPrice: '$12',
+    img: './img/tequenos.webp'
+  },
+  {
+    id: '#008',
+    category: 'picar',
+    titleEs: 'SALCHIPAPAS',
+    titleEn: 'SALCHIPAPAS',
+    descEs: 'Papas fritas crujientes con salchichas picadas, queso rallado y lluvia de salsas de la casa.',
+    descEn: 'Crispy golden fries topped with sliced sausages, shredded cheese & a generous drizzle of house sauces.',
+    price: '$12',
+    appPrice: '$14.50',
+    img: './img/salchipapas.webp'
+  }
+];
+
+const ZONES = [
+  { name: 'Cutler Bay', time: '5 min', dist: '1 mi', x: 145, y: 305 },
+  { name: 'Palmetto Bay', time: '12 min', dist: '4 mi', x: 175, y: 270 },
+  { name: 'Pinecrest', time: '18 min', dist: '8 mi', x: 190, y: 235 },
+  { name: 'Kendall', time: '20 min', dist: '9 mi', x: 140, y: 230 },
+  { name: 'West Kendall', time: '24 min', dist: '11 mi', x: 90, y: 235 },
+  { name: 'Homestead', time: '22 min', dist: '12 mi', x: 95, y: 345 },
+  { name: 'Florida City', time: '26 min', dist: '14 mi', x: 75, y: 370 },
+  { name: 'South Miami', time: '25 min', dist: '12 mi', x: 195, y: 205 },
+  { name: 'Coral Gables', time: '32 min', dist: '15 mi', x: 205, y: 180 },
+  { name: 'Westchester', time: '30 min', dist: '14 mi', x: 145, y: 175 },
+  { name: 'Little Havana', time: '38 min', dist: '17 mi', x: 220, y: 155 },
+  { name: 'Brickell', time: '40 min', dist: '18 mi', x: 245, y: 155 },
+  { name: 'Doral', time: '49 min', dist: '20 mi', x: 120, y: 115 },
+  { name: 'Hialeah', time: '45 min', dist: '22 mi', x: 165, y: 80 },
+  { name: 'Wynwood', time: '42 min', dist: '20 mi', x: 242, y: 120 },
+  { name: 'Miami Beach', time: '48 min', dist: '24 mi', x: 292, y: 135 }
+];
+
+const I18N = {
+  es: {
+    brandSub: 'LOS #1 DE MIAMI 🇻🇪',
+    navPerro: 'El perro',
+    navMenu: 'Menú',
+    navLlegamos: 'Llegamos',
+    navFiestas: 'Fiestas',
+    navOrder: 'Pedir',
+    badgeMiami: 'DE MIAMI',
+    heroEyebrow: 'LOS #1 EN PERROS CALIENTES DE MIAMI',
+    heroTitle: 'PERROS QUE SABEN A VENEZUELA',
+    heroSub: 'Los creadores de la van del perrero te llevan el auténtico perro callejero venezolano a tu casa, tu negocio o tu oficina. Donde estés, llegamos.',
+    heroCtaWa: 'Pide por WhatsApp',
+    heroCtaZone: '¿Llegamos a tu casa?',
+    heroTelemundo: '📺 VISTO EN TELEMUNDO',
+    comboEyebrow: 'LA PROMO DE TODOS LOS DÍAS',
+    comboTitle: '2 PERRITOS + REFRESCO',
+    comboDesc: 'Dos perritos venezolanos con todo (repollo, papitas al hilo, salsas y su quesito llanero) y un refresco de lata. Todos los días que abrimos, sin cupón y sin letra pequeña.',
+    comboHours: 'Martes a domingo · 6 PM a 12 AM · lunes cerrado · Hoy desde las 6 PM',
+    comboCta: 'Quiero mi combo de $10',
+    comboApps: 'En apps de delivery: $12',
+    sealDays: 'TODOS LOS DÍAS',
+    storyEyebrow: 'LOS #1 DE MIAMI',
+    storyTitle: 'LOS CREADORES DE LA VAN DEL PERRERO',
+    storyIntro: 'Antes de King Hot Dog, si querías un perro venezolano tenías que ir a buscarlo. Gerardo fue de los primeros en montar el carrito en una van y llevarlo a tu casa, a tu oficina o a donde estuvieras. Hoy esa idea tiene nombre: la van del perrero. Y la crearon ellos.',
+    tl1Title: 'SALE LA PRIMERA VAN DEL PERRERO',
+    tl1Desc: 'Perros venezolanos hechos al momento, en la puerta de tu casa',
+    tl2Title: 'LLEGA LA SEGUNDA VAN',
+    tl2Desc: 'La gente las paraba en la calle',
+    tl3Title: 'ABRE EL FOOD TRUCK',
+    tl3Desc: 'Primera sede fija en Cutler Bay',
+    tl4Title: '5 VANS RODANDO POR MIAMI',
+    tl4Desc: 'De Doral a Homestead',
+    tl5Title: 'TELEMUNDO Y NUEVA SEDE',
+    tl5Desc: 'En Casa con Telemundo y la gran reapertura en Quail Roost Dr',
+    tl6Date: 'HOY',
+    tl6Title: '+20 VANS POR VARIOS ESTADOS',
+    tl6Desc: 'La idea que crearon ya rueda fuera de Miami',
+    stat1: 'perros callejeros de Miami',
+    stat2: 'vans en Miami',
+    stat3: 'vans en varios estados',
+    stat4: '36 reseñas en Google',
+    anatEyebrow: 'ANATOMÍA DE UN PERRO DE LA CALLE',
+    anatTitle: 'ASÍ SE ARMA UN PERRO VENEZOLANO',
+    anatDesc: 'En Venezuela el perro no se come con dos ingredientes. Se arma en capas, como en los carritos de la calle, hasta que no cabe una papita más. Este es uno de los nuestros, recién hecho en el truck.',
+    anat1: 'QUESO LLANERO',
+    anat2: 'SALSAS DE LA CASA',
+    anat3: 'ENSALADA',
+    anat4: 'PAPITAS AL HILO',
+    anat5: 'SALCHICHA',
+    anat6: 'PAN',
+    menuEyebrow: 'EL MENÚ DEL TRUCK',
+    menuTitle: 'CERO PRECIOS LOCOS',
+    menuSub: 'Pide directo por WhatsApp y pagas el precio del truck. En las apps de delivery el mismo plato cuesta hasta 20% más.',
+    menuPreferApp: '¿Prefieres app?',
+    catAll: 'Todo',
+    catCombos: 'Combos',
+    catPerros: 'Perros',
+    catBurgers: 'Hamburguesas',
+    catPepitos: 'Pepitos',
+    catCachapas: 'Cachapas',
+    catPicar: 'Para picar',
+    drinksBanner: 'Bebidas · $2–3 · Frescolita, Maltín Polar, Coca-Cola, Fanta y Sprite · Chicha venezolana 16 oz',
+    tueEyebrow: 'TODOS LOS MARTES',
+    tueTitle: '¿VAS A PELAR ESA GANGA?',
+    tueDesc: '2 hamburguesas de carne o pollo + 2 refrescos de lata + una orden de papitas',
+    tueStatus: '¡Hoy es martes! Ya está activo desde las 6 PM.',
+    tueCta: 'Apártame el combo',
+    founderBadge: 'Gerardo · el perrero',
+    founderEyebrow: 'EL REY DETRÁS DE LA VAN',
+    founderTitle: 'HECHO POR VENEZOLANOS, COMO EN LA CALLE',
+    founderStory: 'Gerardo Garay salió de Yaracuy, Venezuela con una receta callejera en la cabeza y las ganas de no dejar morir el sabor de su tierra en Miami. Empezó llevando el carrito en una van hasta la puerta de la gente, y hoy su equipo sigue armando cada perro al momento, con repollo picadito, papitas al hilo, salsas de la casa y queso llanero rallado encima.',
+    founderQuote: '“Aquí no vendemos comida rápida sin alma. Vendemos el perro que te comías saliendo de una fiesta en Venezuela, pero en tu casa en Miami.”',
+    reviewsTitle: '36 RESEÑAS EN GOOGLE. LAS 36, DE 5 ESTRELLAS.',
+    reviewsSub: 'Y el King le respondió a cada una.',
+    teleEyebrow: 'VISTO EN TELEMUNDO',
+    teleTitle: 'HASTA EN TELEMUNDO COMIERON PERROS DEL KING',
+    teleDesc: 'King Hot Dog le dio de comer a todo el equipo de En Casa con Telemundo en agosto de 2026.',
+    teleQuote: '“¡Esto sabe literalmente a la calle de Venezuela! No quedó ni un perro en la bandeja.” — Carlitos, En Casa con Telemundo',
+    teleBtn: '🔊 Ver el video de Telemundo con sonido',
+    zonesEyebrow: 'LLEGAMOS A TI · CASA, NEGOCIO, OFICINA, DONDE ESTÉS',
+    zonesTitle: '¿LLEGAMOS A TU CASA?',
+    mapCaption: 'Mapa de Miami-Dade · Salimos desde Cutler Bay hacia todo el condado',
+    fiestasEyebrow: 'CATERING · LA VAN VA A TU EVENTO',
+    fiestasTitle: "PA' LA FIESTA, EL KING",
+    fiestasDesc: 'Cumpleaños, oficina, quince, playa o torneo: la van del perrero llega a tu evento y arma los perros ahí mismo, calienticos. ¿Es adentro? Montamos estaciones de perros y hamburguesas, cotufas, algodón dulce e inflables. Todos los paquetes incluyen bebidas y delivery free.',
+    perk1: '🌭 Perros al momento',
+    perk2: '🥤 Bebidas incluidas',
+    perk3: '🚐 Delivery free',
+    perk4: '🍿 Estaciones indoor',
+    qOccasionLabel: '¿QUÉ CELEBRAS?',
+    qGuestsLabel: 'INVITADOS',
+    qDateLabel: 'FECHA',
+    qZoneLabel: 'ZONA',
+    qSubmit: 'Pedir precio por WhatsApp',
+    qHelper: 'Se abre WhatsApp con tu mensaje listo. Tú lo envías.',
+    footTitle1: '¡NOS VEMOS EN LA CALLE!',
+    footTitle2: 'BASE',
+    footBaseNote: 'La van sale de aquí y va a donde estés.',
+    footTitle3: 'SÍGUENOS',
+    footFollowers: '7.3K seguidores',
+    footTitle4: 'TAMBIÉN EN APPS',
+    footCopy: '© 2026 King Hot Dog Miami · Muérdelo sin remordimiento 🇻🇪'
+  },
+  en: {
+    brandSub: "MIAMI'S #1 🇻🇪",
+    navPerro: 'The Dog',
+    navMenu: 'Menu',
+    navLlegamos: 'Delivery',
+    navFiestas: 'Parties',
+    navOrder: 'Order',
+    badgeMiami: "MIAMI'S",
+    heroEyebrow: "MIAMI'S #1 VENEZUELAN HOT DOGS",
+    heroTitle: 'HOT DOGS THAT TASTE LIKE VENEZUELA',
+    heroSub: 'The creators of "la van del perrero" bring authentic Venezuelan street hot dogs straight to your home, business, or office. Wherever you are, we roll up.',
+    heroCtaWa: 'Order on WhatsApp',
+    heroCtaZone: 'Do we deliver to you?',
+    heroTelemundo: '📺 AS SEEN ON TELEMUNDO',
+    comboEyebrow: 'EVERYDAY SPECIAL',
+    comboTitle: '2 HOT DOGS + SODA',
+    comboDesc: 'Two loaded Venezuelan hot dogs (cabbage, shoestring potatoes, house sauces & queso llanero) plus a canned soda. Every day we are open, no coupon needed.',
+    comboHours: 'Tuesday to Sunday · 6 PM to 12 AM · closed Monday · Open today at 6 PM',
+    comboCta: 'I want my $10 combo',
+    comboApps: 'On delivery apps: $12',
+    sealDays: 'EVERY DAY',
+    storyEyebrow: "MIAMI'S #1",
+    storyTitle: 'THE CREATORS OF LA VAN DEL PERRERO',
+    storyIntro: 'Before King Hot Dog, if you craved a Venezuelan street dog you had to go hunt one down. Gerardo was one of the first to put the cart inside a van and bring it to your door, office, or event. Today that idea has a name: la van del perrero.',
+    tl1Title: 'THE FIRST VAN ROLLS OUT',
+    tl1Desc: 'Fresh Venezuelan hot dogs made on the spot right outside your door',
+    tl2Title: 'THE SECOND VAN ARRIVES',
+    tl2Desc: 'People were flagging them down in the street',
+    tl3Title: 'FOOD TRUCK OPENS',
+    tl3Desc: 'First permanent spot in Cutler Bay',
+    tl4Title: '5 VANS ROLLING ACROSS MIAMI',
+    tl4Desc: 'From Doral to Homestead',
+    tl5Title: 'TELEMUNDO & NEW HQ',
+    tl5Desc: 'Featured on En Casa con Telemundo & grand reopening on Quail Roost Dr',
+    tl6Date: 'TODAY',
+    tl6Title: '20+ VANS ACROSS MULTIPLE STATES',
+    tl6Desc: 'The idea they started is now rolling far beyond Miami',
+    stat1: "Miami's #1 street dogs",
+    stat2: 'vans in Miami',
+    stat3: 'vans across states',
+    stat4: '36 Google reviews',
+    anatEyebrow: 'ANATOMY OF A STREET DOG',
+    anatTitle: 'HOW A VENEZUELAN HOT DOG IS BUILT',
+    anatDesc: 'In Venezuela a hot dog is never just two toppings. It is layered street-cart style until not a single shoestring potato can fit. This is one of ours, fresh off the truck.',
+    anat1: 'QUESO LLANERO',
+    anat2: 'HOUSE SAUCES',
+    anat3: 'CABBAGE SLAW',
+    anat4: 'SHOESTRING POTATOES',
+    anat5: 'FRANKFURTER',
+    anat6: 'STEAMED BUN',
+    menuEyebrow: 'THE TRUCK MENU',
+    menuTitle: 'ZERO CRAZY MARKUPS',
+    menuSub: 'Order direct via WhatsApp and pay the truck price. On delivery apps the exact same item costs up to 20% more.',
+    menuPreferApp: 'Prefer an app?',
+    catAll: 'All',
+    catCombos: 'Combos',
+    catPerros: 'Hot Dogs',
+    catBurgers: 'Burgers',
+    catPepitos: 'Pepitos',
+    catCachapas: 'Cachapas',
+    catPicar: 'Sides',
+    drinksBanner: 'Drinks · $2–3 · Frescolita, Maltín Polar, Coca-Cola, Fanta & Sprite · Venezuelan Chicha 16 oz',
+    tueEyebrow: 'EVERY TUESDAY',
+    tueTitle: 'DON’T MISS THIS DEAL',
+    tueDesc: '2 beef or chicken burgers + 2 canned sodas + 1 order of fries',
+    tueStatus: 'Today is Tuesday! Live starting at 6 PM.',
+    tueCta: 'Hold my combo',
+    founderBadge: 'Gerardo · the perrero',
+    founderEyebrow: 'THE KING BEHIND THE VAN',
+    founderTitle: 'MADE BY VENEZUELANS, STREET STYLE',
+    founderStory: 'Gerardo Garay left Yaracuy, Venezuela with a street recipe in mind and a mission to keep his homeland’s flavor alive in Miami. He started bringing the cart inside a van straight to people’s doors, and today his team still builds every dog fresh to order.',
+    founderQuote: '“We don’t sell soulless fast food. We sell the hot dog you ate leaving a party in Venezuela, delivered to your home in Miami.”',
+    reviewsTitle: '36 GOOGLE REVIEWS. ALL 36 ARE 5 STARS.',
+    reviewsSub: 'And the King replied to every single one.',
+    teleEyebrow: 'AS SEEN ON TELEMUNDO',
+    teleTitle: 'EVEN TELEMUNDO ATE THE KING’S HOT DOGS',
+    teleDesc: 'King Hot Dog fed the entire En Casa con Telemundo crew in August 2026.',
+    teleQuote: '“This literally tastes like the streets of Venezuela! Not a single dog left on the tray.” — Carlitos, En Casa con Telemundo',
+    teleBtn: '🔊 Watch Telemundo video with sound',
+    zonesEyebrow: 'WE COME TO YOU · HOME, BUSINESS, OFFICE, ANYWHERE',
+    zonesTitle: 'DO WE DELIVER TO YOU?',
+    mapCaption: 'Miami-Dade Map · Rolling out from Cutler Bay across the county',
+    fiestasEyebrow: 'CATERING · THE VAN ROLLS TO YOUR EVENT',
+    fiestasTitle: 'FOR THE PARTY, CALL THE KING',
+    fiestasDesc: 'Birthdays, office parties, quinceañeras, beach days or tournaments: our van pulls up and builds hot dogs fresh on the spot. Indoor venue? We bring hot dog & burger stations, popcorn, cotton candy, and bounce houses. All packages include drinks & free delivery.',
+    perk1: '🌭 Fresh on-site dogs',
+    perk2: '🥤 Drinks included',
+    perk3: '🚐 Free delivery',
+    perk4: '🍿 Indoor stations',
+    qOccasionLabel: 'WHAT ARE YOU CELEBRATING?',
+    qGuestsLabel: 'GUESTS',
+    qDateLabel: 'DATE',
+    qZoneLabel: 'AREA',
+    qSubmit: 'Get a quote on WhatsApp',
+    qHelper: 'Opens WhatsApp with your message ready to send.',
+    footTitle1: 'SEE YOU ON THE STREET!',
+    footTitle2: 'HOME BASE',
+    footBaseNote: 'The van rolls out from here to wherever you are.',
+    footTitle3: 'FOLLOW US',
+    footFollowers: '7.3K followers',
+    footTitle4: 'ALSO ON APPS',
+    footCopy: '© 2026 King Hot Dog Miami · Bite it without regrets 🇻🇪'
+  }
+};
+
+let currentLang = 'es';
+let currentCategory = 'all';
+let selectedZone = ZONES.find((z) => z.name === 'Doral') || ZONES[0];
+let selectedOccasion = 'Cumpleaños';
+
+/* DOM Elements */
+const menuGrid = document.getElementById('menuGrid');
+const menuTabs = document.getElementById('menuTabs');
+const zonePills = document.getElementById('zonePills');
+const zoneSearch = document.getElementById('zoneSearch');
+const zoneResultTitle = document.getElementById('zoneResultTitle');
+const zoneResultMeta = document.getElementById('zoneResultMeta');
+const zoneWaBtn = document.getElementById('zoneWaBtn');
+const mapTargetPin = document.getElementById('mapTargetPin');
+const mapTargetLabel = document.getElementById('mapTargetLabel');
+const mapRouteLine = document.getElementById('mapRouteLine');
+const guestsSlider = document.getElementById('guestsSlider');
+const guestsCount = document.getElementById('guestsCount');
+const guestsCalc = document.getElementById('guestsCalc');
+const eventDate = document.getElementById('eventDate');
+const eventZone = document.getElementById('eventZone');
+const cateringWaBtn = document.getElementById('cateringWaBtn');
+
+/* Mobile Menu */
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileDrawer = document.getElementById('mobileDrawer');
+mobileMenuBtn?.addEventListener('click', () => {
+  mobileDrawer.classList.toggle('is-open');
+});
+mobileDrawer?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => mobileDrawer.classList.remove('is-open'));
+});
+
+/* Highlight Today's Day Pill */
+function highlightToday() {
+  const today = new Date().getDay();
+  document.querySelectorAll('.day-pill').forEach((pill) => {
+    pill.classList.toggle('is-today', Number(pill.dataset.day) === today);
+  });
+}
+
+/* Render Menu */
+function renderMenu() {
+  const items = currentCategory === 'all'
+    ? MENU_ITEMS
+    : MENU_ITEMS.filter((item) => item.category === currentCategory);
+
+  menuGrid.innerHTML = items.map((item) => {
+    const title = currentLang === 'es' ? item.titleEs : item.titleEn;
+    const desc = currentLang === 'es' ? item.descEs : item.descEn;
+    const badge = currentLang === 'es' ? item.badgeEs : item.badgeEn;
+    const truckLabel = currentLang === 'es' ? 'EN EL TRUCK' : 'TRUCK PRICE';
+    const appsLabel = currentLang === 'es' ? 'EN APPS' : 'ON APPS';
+    const orderLabel = currentLang === 'es' ? 'Pedir por WhatsApp' : 'Order on WhatsApp';
+    const waText = encodeURIComponent(
+      currentLang === 'es'
+        ? `Hola King Hot Dog, quiero pedir: ${title} (${item.price})`
+        : `Hi King Hot Dog, I want to order: ${title} (${item.price})`
+    );
+
+    return `
+      <article class="menu-card">
+        <div class="menu-card-top">
+          <span>KING HOT DOG ${item.id}</span>
+          ${badge ? `<span class="menu-badge">${badge}</span>` : ''}
+        </div>
+        <img src="${item.img}" alt="${title}" class="menu-card-img" loading="lazy" />
+        <div class="menu-card-body">
+          <h3>${title}</h3>
+          <p>${desc}</p>
+          <div class="menu-price-row">
+            <div class="price-truck">
+              <strong>${item.price}</strong>
+              <span>${truckLabel}</span>
+            </div>
+            <div class="price-apps">
+              <div>${appsLabel}</div>
+              <s>${item.appPrice}</s>
+            </div>
+          </div>
+          <a href="${WA_BASE}${waText}" target="_blank" rel="noopener noreferrer" class="btn btn--red menu-order-btn">${orderLabel}</a>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+menuTabs?.addEventListener('click', (e) => {
+  const btn = e.target.closest('.menu-tab');
+  if (!btn) return;
+  currentCategory = btn.dataset.cat;
+  menuTabs.querySelectorAll('.menu-tab').forEach((t) => t.classList.remove('is-active'));
+  btn.classList.add('is-active');
+  renderMenu();
+});
+
+const CATEGORY_ORDER = ['all', 'combos', 'perros', 'hamburguesas', 'pepitos', 'cachapas', 'picar'];
+function cycleCategory(delta) {
+  const idx = CATEGORY_ORDER.indexOf(currentCategory);
+  const nextIdx = (idx + delta + CATEGORY_ORDER.length) % CATEGORY_ORDER.length;
+  currentCategory = CATEGORY_ORDER[nextIdx];
+  menuTabs.querySelectorAll('.menu-tab').forEach((t) => {
+    t.classList.toggle('is-active', t.dataset.cat === currentCategory);
+  });
+  renderMenu();
+}
+document.getElementById('menuPrev')?.addEventListener('click', () => cycleCategory(-1));
+document.getElementById('menuNext')?.addEventListener('click', () => cycleCategory(1));
+
+/* Render Zones */
+function renderZones(filter = '') {
+  const q = filter.trim().toLowerCase();
+  const filtered = ZONES.filter((z) => z.name.toLowerCase().includes(q));
+  zonePills.innerHTML = filtered.map((z) => `
+    <button type="button" class="zone-pill ${z.name === selectedZone.name ? 'is-selected' : ''}" data-zone="${z.name}">
+      ${z.name}
+    </button>
+  `).join('');
+}
+
+function updateZoneDisplay() {
+  const isEs = currentLang === 'es';
+  zoneResultTitle.textContent = isEs ? '¡SÍ LLEGAMOS!' : 'YES, WE DELIVER!';
+  zoneResultMeta.textContent = isEs
+    ? `${selectedZone.name} · aprox. ${selectedZone.time} desde Cutler Bay (${selectedZone.dist})`
+    : `${selectedZone.name} · approx. ${selectedZone.time} from Cutler Bay (${selectedZone.dist})`;
+  zoneWaBtn.textContent = isEs ? `Pedir a ${selectedZone.name}` : `Order to ${selectedZone.name}`;
+  const msg = encodeURIComponent(
+    isEs
+      ? `Hola King Hot Dog, quiero hacer un pedido a ${selectedZone.name}`
+      : `Hi King Hot Dog, I want to place an order to ${selectedZone.name}`
+  );
+  zoneWaBtn.href = `${WA_BASE}${msg}`;
+
+  mapTargetPin.setAttribute('cx', selectedZone.x);
+  mapTargetPin.setAttribute('cy', selectedZone.y);
+  mapRouteLine.setAttribute('x2', selectedZone.x);
+  mapRouteLine.setAttribute('y2', selectedZone.y);
+  mapTargetLabel.setAttribute('x', selectedZone.x > 220 ? selectedZone.x - 80 : selectedZone.x + 14);
+  mapTargetLabel.setAttribute('y', selectedZone.y + 4);
+  mapTargetLabel.textContent = selectedZone.name.toUpperCase();
+}
+
+zonePills?.addEventListener('click', (e) => {
+  const btn = e.target.closest('.zone-pill');
+  if (!btn) return;
+  const found = ZONES.find((z) => z.name === btn.dataset.zone);
+  if (found) {
+    selectedZone = found;
+    renderZones(zoneSearch.value);
+    updateZoneDisplay();
+  }
+});
+
+zoneSearch?.addEventListener('input', (e) => {
+  renderZones(e.target.value);
+});
+
+/* Telemundo Video */
+const telemundoVideo = document.getElementById('telemundoVideo');
+const playTelemundoBtn = document.getElementById('playTelemundoBtn');
+playTelemundoBtn?.addEventListener('click', () => {
+  telemundoVideo.muted = false;
+  telemundoVideo.controls = true;
+  telemundoVideo.play();
+  playTelemundoBtn.style.display = 'none';
+});
+
+/* Catering Quote Builder (#fiestas) */
+function updateCateringQuote() {
+  const guests = Number(guestsSlider.value);
+  const dogs = guests * 2;
+  guestsCount.textContent = guests;
+  guestsCalc.textContent = currentLang === 'es'
+    ? `Calcula unos ${dogs} perros (2 por invitado, siempre hay quien repite).`
+    : `Estimate about ${dogs} hot dogs (2 per guest, someone always goes for seconds).`;
+
+  const dateVal = eventDate.value || (currentLang === 'es' ? 'por definir' : 'TBD');
+  const zoneVal = eventZone.value.trim() || (currentLang === 'es' ? 'por definir' : 'TBD');
+
+  const msg = currentLang === 'es'
+    ? `Hola King Hot Dog, quiero cotizar catering para ${selectedOccasion}. Invitados: ${guests} (aprox. ${dogs} perros). Fecha: ${dateVal}. Zona: ${zoneVal}.`
+    : `Hi King Hot Dog, I'd like a catering quote for ${selectedOccasion}. Guests: ${guests} (approx. ${dogs} hot dogs). Date: ${dateVal}. Area: ${zoneVal}.`;
+
+  cateringWaBtn.href = `${WA_BASE}${encodeURIComponent(msg)}`;
+}
+
+document.getElementById('occasionGrid')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('.occasion-btn');
+  if (!btn) return;
+  selectedOccasion = btn.dataset.occasion;
+  document.querySelectorAll('.occasion-btn').forEach((b) => b.classList.remove('is-active'));
+  btn.classList.add('is-active');
+  updateCateringQuote();
+});
+
+guestsSlider?.addEventListener('input', updateCateringQuote);
+eventDate?.addEventListener('input', updateCateringQuote);
+eventZone?.addEventListener('input', updateCateringQuote);
+
+/* Language Switcher */
+function applyLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.lang === lang);
+  });
+
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key]) {
+      el.textContent = dict[key];
+    }
+  });
+
+  zoneSearch.placeholder = lang === 'es' ? 'Escribe tu zona…' : 'Type your area…';
+  eventZone.placeholder = lang === 'es' ? 'Ej: Doral, Kendall...' : 'e.g., Doral, Kendall...';
+
+  renderMenu();
+  updateZoneDisplay();
+  updateCateringQuote();
+}
+
+document.querySelectorAll('.lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+});
+
+/* Initial Boot */
+highlightToday();
+renderMenu();
+renderZones();
+updateZoneDisplay();
+updateCateringQuote();
