@@ -1804,6 +1804,7 @@ button {
 
 .tuesday-eyebrow {
   position: relative;
+  max-width: 10ch;
   padding-inline: 0.5rem;
   font-size: clamp(2.6rem, 8vw, 5rem);
   font-style: italic;
