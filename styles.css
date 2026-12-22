@@ -458,7 +458,7 @@ button {
   width: min(100%, 540px);
   margin-bottom: -44px;
   filter: drop-shadow(0 12px 14px rgba(58, 7, 9, 0.25));
-  animation: vanDriveIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+  animation: vanDriveIn 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s both;
 }
 
 @keyframes sunRise {
@@ -670,12 +670,18 @@ button {
   top: 55%;
   left: 0;
   right: 0;
-  animation: lane 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.25s 1 forwards;
+  animation: heroLane 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s 1 forwards;
 }
 
-@keyframes lane {
+@keyframes heroLane {
   to {
-    background-position: -480px 0;
+    background-position: -640px 0;
+  }
+}
+
+@keyframes timelineLane {
+  to {
+    background-position: -960px 0;
   }
 }
 
@@ -974,7 +980,7 @@ button {
   width: 150px;
   margin-bottom: -24px;
   transform: translateX(0);
-  transition: transform 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  transition: transform 4.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s;
 }
 
 .timeline-road {
@@ -992,7 +998,7 @@ button {
 }
 
 .timeline-road-wrap.is-visible .timeline-road::after {
-  animation: lane 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s 1 forwards;
+  animation: timelineLane 4.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s 1 forwards;
 }
 
 @media (min-width: 768px) {
@@ -1026,7 +1032,7 @@ button {
   padding-left: 2.5rem;
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .timeline-road-wrap.is-visible .timeline-sign {
@@ -1034,11 +1040,11 @@ button {
   transform: translateY(0);
 }
 
-.timeline-road-wrap.is-visible .timeline-sign:nth-child(1) { transition-delay: 0.4s; }
-.timeline-road-wrap.is-visible .timeline-sign:nth-child(2) { transition-delay: 1.05s; }
-.timeline-road-wrap.is-visible .timeline-sign:nth-child(3) { transition-delay: 1.7s; }
-.timeline-road-wrap.is-visible .timeline-sign:nth-child(4) { transition-delay: 2.35s; }
-.timeline-road-wrap.is-visible .timeline-sign:nth-child(5) { transition-delay: 3.0s; }
+.timeline-road-wrap.is-visible .timeline-sign:nth-child(1) { transition-delay: 0.35s; }
+.timeline-road-wrap.is-visible .timeline-sign:nth-child(2) { transition-delay: 0.95s; }
+.timeline-road-wrap.is-visible .timeline-sign:nth-child(3) { transition-delay: 1.55s; }
+.timeline-road-wrap.is-visible .timeline-sign:nth-child(4) { transition-delay: 2.2s; }
+.timeline-road-wrap.is-visible .timeline-sign:nth-child(5) { transition-delay: 2.9s; }
 .timeline-road-wrap.is-visible .timeline-sign:nth-child(6) { transition-delay: 3.65s; }
 
 @media (min-width: 768px) {
