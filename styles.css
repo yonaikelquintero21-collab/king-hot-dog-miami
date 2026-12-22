@@ -428,7 +428,7 @@ button {
 
 .sunset {
   position: absolute;
-  bottom: -16px;
+  bottom: 0;
   width: min(82vw, 430px);
   aspect-ratio: 1;
   border-radius: 50%;
