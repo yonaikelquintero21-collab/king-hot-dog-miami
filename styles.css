@@ -1211,65 +1211,203 @@ button {
 
 .anatomy-stage {
   position: relative;
-  max-width: 1050px;
+  max-width: 1200px;
   margin-inline: auto;
+  margin-top: 2rem;
 }
 
-.anatomy-photo-box {
+.anatomy-canvas {
   position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 3px solid var(--color-van-ink);
-  box-shadow: 0 24px 48px -18px rgba(58, 7, 9, 0.4);
-  background: radial-gradient(circle, #fff 0%, #f5e6c8 100%);
-}
-
-.anatomy-photo-box img {
+  aspect-ratio: 1600 / 860;
   width: 100%;
-  max-height: 500px;
-  object-fit: cover;
 }
 
-.anatomy-callouts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  margin-top: 1.25rem;
+.anatomy-backlit {
+  position: relative;
+  position: absolute;
+  left: 18.75%;
+  top: 17.4%;
+  width: 62.5%;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-@media (min-width: 720px) {
-  .anatomy-callouts {
-    grid-template-columns: repeat(3, 1fr);
+.anatomy-backlit::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: #f8c51f;
+  opacity: 0.55;
+  filter: blur(60px);
+  z-index: 0;
+}
+
+.anatomy-backlit img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 18px rgba(58, 7, 9, 0.3));
+}
+
+.anatomy-stage.is-visible .anatomy-backlit {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.shred-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.cheese-shred {
+  position: absolute;
+  height: 3px;
+  border-radius: 999px;
+  background: #fffbe8;
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+}
+
+.anatomy-stage.is-visible .cheese-shred {
+  animation: shredFall 1.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--shred-delay, 0.2s) forwards;
+}
+
+@keyframes shredFall {
+  0% {
+    opacity: 0;
+    top: -6%;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    top: var(--shred-land, 34%);
   }
 }
 
-.callout-chip {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  background: #fff;
-  border: 2px solid var(--color-van-ink);
-  border-radius: 14px;
-  padding: 0.75rem 0.95rem;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  color: var(--color-van-ink);
-  box-shadow: 0 3px 0 var(--color-van-ink);
+.anatomy-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 3;
 }
 
-.callout-num {
-  width: 26px;
-  height: 26px;
+.anat-label text:first-child {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.desktop-only {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desktop-only {
+    display: inline;
+  }
+}
+
+.anat-dot,
+.anat-line,
+.anat-label {
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.anat-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+}
+
+.anatomy-stage.is-visible .anat-dot,
+.anatomy-stage.is-visible .anat-line,
+.anatomy-stage.is-visible .anat-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.anatomy-stage.is-visible .anat-1 .anat-dot,
+.anatomy-stage.is-visible .anat-1 .anat-line,
+.anatomy-stage.is-visible .anat-1 .anat-label { transition-delay: 0.35s; }
+.anatomy-stage.is-visible .anat-2 .anat-dot,
+.anatomy-stage.is-visible .anat-2 .anat-line,
+.anatomy-stage.is-visible .anat-2 .anat-label { transition-delay: 0.55s; }
+.anatomy-stage.is-visible .anat-3 .anat-dot,
+.anatomy-stage.is-visible .anat-3 .anat-line,
+.anatomy-stage.is-visible .anat-3 .anat-label { transition-delay: 0.75s; }
+.anatomy-stage.is-visible .anat-4 .anat-dot,
+.anatomy-stage.is-visible .anat-4 .anat-line,
+.anatomy-stage.is-visible .anat-4 .anat-label { transition-delay: 0.95s; }
+.anatomy-stage.is-visible .anat-5 .anat-dot,
+.anatomy-stage.is-visible .anat-5 .anat-line,
+.anatomy-stage.is-visible .anat-5 .anat-label { transition-delay: 1.15s; }
+.anatomy-stage.is-visible .anat-6 .anat-dot,
+.anatomy-stage.is-visible .anat-6 .anat-line,
+.anatomy-stage.is-visible .anat-6 .anat-label { transition-delay: 1.35s; }
+
+.anatomy-mobile-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .anatomy-mobile-list {
+    display: none;
+  }
+}
+
+.anatomy-mobile-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.mob-num {
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: var(--color-van);
   color: var(--color-cream);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 900;
   flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.anatomy-mobile-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--color-van-deep);
+}
+
+.anatomy-mobile-list small {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(31, 27, 27, 0.65);
 }
 
 /* ==========================================================================

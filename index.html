@@ -293,25 +293,97 @@
   <section id="perro" class="section-cream">
     <div class="container">
       <div class="anatomy-header" data-reveal>
-        <span class="eyebrow" style="color: var(--color-van);" data-i18n="anatEyebrow">ANATOMÍA DE UN PERRO DE LA CALLE</span>
-        <h2 class="h-display section-h2" data-i18n="anatTitle">ASÍ SE ARMA UN PERRO VENEZOLANO</h2>
+        <p class="eyebrow" style="color: var(--color-van); padding-inline: 0;" data-i18n="anatEyebrow">Anatomía de un perro de la calle</p>
+        <h2 class="h-display section-h2" style="font-size: clamp(2.3rem, 6.5vw, 4.4rem);" data-i18n="anatTitle">Así se arma un perro venezolano</h2>
         <p data-i18n="anatDesc">
           En Venezuela el perro no se come con dos ingredientes. Se arma en capas, como en los carritos de la calle, hasta que no cabe una papita más. Este es uno de los nuestros, recién hecho en el truck.
         </p>
       </div>
 
-      <div class="anatomy-stage" data-reveal>
-        <div class="anatomy-photo-box">
-          <img src="./img/perro-real.webp" alt="Anatomía de un perro caliente venezolano de King Hot Dog" loading="lazy" />
+      <div class="anatomy-stage" id="anatomyStage" data-reveal>
+        <div class="anatomy-canvas">
+          <div class="anatomy-backlit">
+            <img src="./img/perro-real.webp" alt="Perro caliente venezolano de King Hot Dog con queso rallado, salsa, papitas finas y ensalada" loading="lazy" />
+          </div>
+          <div class="shred-layer" id="shredLayer" aria-hidden="true"></div>
+          <svg viewBox="0 0 1600 860" class="anatomy-svg" aria-hidden="true">
+            <g class="anat-item anat-1">
+              <path class="anat-line desktop-only" d="M750 287 L560 95" stroke="#a3191b" stroke-width="3" fill="none" />
+              <g class="anat-dot">
+                <circle cx="750" cy="287" r="24" fill="#a3191b" stroke="#fff6e3" stroke-width="4" />
+                <text x="750" y="295" text-anchor="middle" font-size="24" font-weight="900" fill="#fff6e3">1</text>
+              </g>
+              <g class="anat-label desktop-only">
+                <text x="546" y="99" text-anchor="end" font-size="36" font-weight="800" fill="#6e0f12" data-i18n="anat1">Queso llanero</text>
+                <text x="546" y="131" text-anchor="end" font-size="24" font-weight="600" fill="#1f1b1b" fill-opacity=".65" data-i18n="anat1Sub">rallado, la lluvia blanca de arriba</text>
+              </g>
+            </g>
+            <g class="anat-item anat-2">
+              <path class="anat-line desktop-only" d="M1064 466 L1330 360" stroke="#a3191b" stroke-width="3" fill="none" />
+              <g class="anat-dot">
+                <circle cx="1064" cy="466" r="24" fill="#a3191b" stroke="#fff6e3" stroke-width="4" />
+                <text x="1064" y="474" text-anchor="middle" font-size="24" font-weight="900" fill="#fff6e3">2</text>
+              </g>
+              <g class="anat-label desktop-only">
+                <text x="1344" y="364" text-anchor="start" font-size="36" font-weight="800" fill="#6e0f12" data-i18n="anat2">Salsas de la casa</text>
+                <text x="1344" y="396" text-anchor="start" font-size="24" font-weight="600" fill="#1f1b1b" fill-opacity=".65" data-i18n="anat2Sub">rosada, ajo y las de la casa</text>
+              </g>
+            </g>
+            <g class="anat-item anat-3">
+              <path class="anat-line desktop-only" d="M414 511 L280 470" stroke="#a3191b" stroke-width="3" fill="none" />
+              <g class="anat-dot">
+                <circle cx="414" cy="511" r="24" fill="#a3191b" stroke="#fff6e3" stroke-width="4" />
+                <text x="414" y="519" text-anchor="middle" font-size="24" font-weight="900" fill="#fff6e3">3</text>
+              </g>
+              <g class="anat-label desktop-only">
+                <text x="266" y="474" text-anchor="end" font-size="36" font-weight="800" fill="#6e0f12" data-i18n="anat3">Ensalada</text>
+                <text x="266" y="506" text-anchor="end" font-size="24" font-weight="600" fill="#1f1b1b" fill-opacity=".65" data-i18n="anat3Sub">fresca: repollo, zanahoria y cilantro</text>
+              </g>
+            </g>
+            <g class="anat-item anat-4">
+              <path class="anat-line desktop-only" d="M773 600 L640 800" stroke="#a3191b" stroke-width="3" fill="none" />
+              <g class="anat-dot">
+                <circle cx="773" cy="600" r="24" fill="#a3191b" stroke="#fff6e3" stroke-width="4" />
+                <text x="773" y="608" text-anchor="middle" font-size="24" font-weight="900" fill="#fff6e3">4</text>
+              </g>
+              <g class="anat-label desktop-only">
+                <text x="626" y="804" text-anchor="end" font-size="36" font-weight="800" fill="#6e0f12" data-i18n="anat4">Papitas al hilo</text>
+                <text x="626" y="836" text-anchor="end" font-size="24" font-weight="600" fill="#1f1b1b" fill-opacity=".65" data-i18n="anat4Sub">el crujiente</text>
+              </g>
+            </g>
+            <g class="anat-item anat-5">
+              <path class="anat-line desktop-only" d="M1131 623 L1330 700" stroke="#a3191b" stroke-width="3" fill="none" />
+              <g class="anat-dot">
+                <circle cx="1131" cy="623" r="24" fill="#a3191b" stroke="#fff6e3" stroke-width="4" />
+                <text x="1131" y="631" text-anchor="middle" font-size="24" font-weight="900" fill="#fff6e3">5</text>
+              </g>
+              <g class="anat-label desktop-only">
+                <text x="1344" y="704" text-anchor="start" font-size="36" font-weight="800" fill="#6e0f12" data-i18n="anat5">Pan</text>
+                <text x="1344" y="736" text-anchor="start" font-size="24" font-weight="600" fill="#1f1b1b" fill-opacity=".65" data-i18n="anat5Sub">en baño de maría</text>
+              </g>
+            </g>
+            <g class="anat-item anat-6">
+              <path class="anat-line desktop-only" d="M890 655 L1000 805" stroke="#a3191b" stroke-width="3" fill="none" />
+              <g class="anat-dot">
+                <circle cx="890" cy="655" r="24" fill="#a3191b" stroke="#fff6e3" stroke-width="4" />
+                <text x="890" y="663" text-anchor="middle" font-size="24" font-weight="900" fill="#fff6e3">6</text>
+              </g>
+              <g class="anat-label desktop-only">
+                <text x="1014" y="809" text-anchor="start" font-size="36" font-weight="800" fill="#6e0f12" data-i18n="anat6">Salchicha</text>
+                <text x="1014" y="841" text-anchor="start" font-size="24" font-weight="600" fill="#1f1b1b" fill-opacity=".65" data-i18n="anat6Sub">escondida abajo de todo</text>
+              </g>
+            </g>
+          </svg>
         </div>
-        <div class="anatomy-callouts">
-          <div class="callout-chip"><span class="callout-num">1</span> <span data-i18n="anat1">QUESO LLANERO</span></div>
-          <div class="callout-chip"><span class="callout-num">2</span> <span data-i18n="anat2">SALSAS DE LA CASA</span></div>
-          <div class="callout-chip"><span class="callout-num">3</span> <span data-i18n="anat3">ENSALADA</span></div>
-          <div class="callout-chip"><span class="callout-num">4</span> <span data-i18n="anat4">PAPITAS AL HILO</span></div>
-          <div class="callout-chip"><span class="callout-num">5</span> <span data-i18n="anat5">SALCHICHA</span></div>
-          <div class="callout-chip"><span class="callout-num">6</span> <span data-i18n="anat6">PAN</span></div>
-        </div>
+
+        <ol class="anatomy-mobile-list">
+          <li><span class="mob-num">1</span><span><strong data-i18n="anat1">Queso llanero</strong><small data-i18n="anat1Sub">rallado, la lluvia blanca de arriba</small></span></li>
+          <li><span class="mob-num">2</span><span><strong data-i18n="anat2">Salsas de la casa</strong><small data-i18n="anat2Sub">rosada, ajo y las de la casa</small></span></li>
+          <li><span class="mob-num">3</span><span><strong data-i18n="anat3">Ensalada</strong><small data-i18n="anat3Sub">fresca: repollo, zanahoria y cilantro</small></span></li>
+          <li><span class="mob-num">4</span><span><strong data-i18n="anat4">Papitas al hilo</strong><small data-i18n="anat4Sub">el crujiente</small></span></li>
+          <li><span class="mob-num">5</span><span><strong data-i18n="anat5">Pan</strong><small data-i18n="anat5Sub">en baño de maría</small></span></li>
+          <li><span class="mob-num">6</span><span><strong data-i18n="anat6">Salchicha</strong><small data-i18n="anat6Sub">escondida abajo de todo</small></span></li>
+        </ol>
       </div>
     </div>
   </section>

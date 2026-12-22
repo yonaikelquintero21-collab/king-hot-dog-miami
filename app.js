@@ -162,15 +162,21 @@ const I18N = {
     stat2: 'vans en Miami',
     stat3: 'vans en varios estados',
     stat4: '36 reseñas en Google',
-    anatEyebrow: 'ANATOMÍA DE UN PERRO DE LA CALLE',
-    anatTitle: 'ASÍ SE ARMA UN PERRO VENEZOLANO',
+    anatEyebrow: 'Anatomía de un perro de la calle',
+    anatTitle: 'Así se arma un perro venezolano',
     anatDesc: 'En Venezuela el perro no se come con dos ingredientes. Se arma en capas, como en los carritos de la calle, hasta que no cabe una papita más. Este es uno de los nuestros, recién hecho en el truck.',
-    anat1: 'QUESO LLANERO',
-    anat2: 'SALSAS DE LA CASA',
-    anat3: 'ENSALADA',
-    anat4: 'PAPITAS AL HILO',
-    anat5: 'SALCHICHA',
-    anat6: 'PAN',
+    anat1: 'Queso llanero',
+    anat1Sub: 'rallado, la lluvia blanca de arriba',
+    anat2: 'Salsas de la casa',
+    anat2Sub: 'rosada, ajo y las de la casa',
+    anat3: 'Ensalada',
+    anat3Sub: 'fresca: repollo, zanahoria y cilantro',
+    anat4: 'Papitas al hilo',
+    anat4Sub: 'el crujiente',
+    anat5: 'Pan',
+    anat5Sub: 'en baño de maría',
+    anat6: 'Salchicha',
+    anat6Sub: 'escondida abajo de todo',
     menuEyebrow: 'EL MENÚ DEL TRUCK',
     menuTitle: 'CERO PRECIOS LOCOS',
     menuSub: 'Pide directo por WhatsApp y pagas el precio del truck. En las apps de delivery el mismo plato cuesta hasta 20% más.',
@@ -264,12 +270,18 @@ const I18N = {
     anatEyebrow: 'ANATOMY OF A STREET DOG',
     anatTitle: 'HOW A VENEZUELAN HOT DOG IS BUILT',
     anatDesc: 'In Venezuela a hot dog is never just two toppings. It is layered street-cart style until not a single shoestring potato can fit. This is one of ours, fresh off the truck.',
-    anat1: 'QUESO LLANERO',
-    anat2: 'HOUSE SAUCES',
-    anat3: 'CABBAGE SLAW',
-    anat4: 'SHOESTRING POTATOES',
-    anat5: 'FRANKFURTER',
-    anat6: 'STEAMED BUN',
+    anat1: 'Queso llanero',
+    anat1Sub: 'grated, the white snowfall on top',
+    anat2: 'House sauces',
+    anat2Sub: 'pink, garlic & house specials',
+    anat3: 'Cabbage slaw',
+    anat3Sub: 'fresh: cabbage, carrot & cilantro',
+    anat4: 'Shoestring potatoes',
+    anat4Sub: 'the crunch',
+    anat5: 'Steamed bun',
+    anat5Sub: 'steamed bain-marie style',
+    anat6: 'Frankfurter',
+    anat6Sub: 'hidden underneath it all',
     menuEyebrow: 'THE TRUCK MENU',
     menuTitle: 'ZERO CRAZY MARKUPS',
     menuSub: 'Order direct via WhatsApp and pay the truck price. On delivery apps the exact same item costs up to 20% more.',
@@ -566,7 +578,23 @@ document.querySelectorAll('.lang-btn').forEach((btn) => {
   btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
 });
 
+/* Generate falling cheese shreds for #perro */
+function initCheeseShreds() {
+  const layer = document.getElementById('shredLayer');
+  if (!layer) return;
+  const shreds = Array.from({ length: 24 }, (_, i) => {
+    const left = 34 + ((i * 13) % 34);
+    const width = 7 + (i % 9);
+    const rot = (i * 37) % 180;
+    const land = 26 + (i % 14);
+    const delay = (0.15 + (i % 8) * 0.1).toFixed(2);
+    return `<span class="cheese-shred" style="left:${left}%;width:${width}px;transform:rotate(${rot}deg);--shred-land:${land}%;--shred-delay:${delay}s;"></span>`;
+  });
+  layer.innerHTML = shreds.join('');
+}
+
 /* Initial Boot */
+initCheeseShreds();
 highlightToday();
 renderMenu();
 renderZones();
