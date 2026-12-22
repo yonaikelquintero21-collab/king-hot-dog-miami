@@ -1558,8 +1558,6 @@ button {
   scroll-snap-align: start;
   transform-origin: top center;
   opacity: 0;
-  transform: rotate(-3deg) translateY(-14px);
-  transition: opacity 0.6s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (min-width: 768px) {
@@ -1569,21 +1567,42 @@ button {
 }
 
 .rail-stage.is-visible .ticket {
-  opacity: 1;
-  transform: rotate(0deg) translateY(0);
+  animation: ticketEnter 1100ms cubic-bezier(0.39, 0.575, 0.565, 1) var(--ticket-delay, 0ms) forwards;
 }
 
-.rail-stage.is-visible .ticket:nth-child(1) { transition-delay: 0.08s; }
-.rail-stage.is-visible .ticket:nth-child(2) { transition-delay: 0.16s; }
-.rail-stage.is-visible .ticket:nth-child(3) { transition-delay: 0.24s; }
-.rail-stage.is-visible .ticket:nth-child(4) { transition-delay: 0.32s; }
-.rail-stage.is-visible .ticket:nth-child(5) { transition-delay: 0.40s; }
-.rail-stage.is-visible .ticket:nth-child(6) { transition-delay: 0.48s; }
-.rail-stage.is-visible .ticket:nth-child(7) { transition-delay: 0.56s; }
-.rail-stage.is-visible .ticket:nth-child(8) { transition-delay: 0.64s; }
+.rail-stage.is-visible .ticket.is-swinging {
+  opacity: 1;
+  animation: ticketHoverSwing 900ms cubic-bezier(0.39, 0.575, 0.565, 1) forwards;
+}
 
-.ticket:hover {
-  transform: rotate(1.2deg);
+@keyframes ticketEnter {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+    transform: rotate(7deg);
+  }
+  75% {
+    opacity: 1;
+    transform: rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ticketHoverSwing {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(3.5deg); }
+  55% { transform: rotate(-2.2deg); }
+  80% { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
 }
 
 .ticket .clip {
@@ -1633,17 +1652,18 @@ button {
 
 .menu-badge {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: 12px;
+  left: 12px;
+  transform: rotate(-6deg);
   background: var(--color-crown);
   color: var(--color-van-ink);
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-family: var(--font-sans);
   font-weight: 900;
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  box-shadow: 0 2px 0 rgba(58, 7, 9, 0.35);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  box-shadow: 0 2px 0 #9a6409;
 }
 
 .menu-card-img {

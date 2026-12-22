@@ -395,21 +395,21 @@ function renderMenu() {
     ? MENU_ITEMS
     : MENU_ITEMS.filter((item) => item.category === currentCategory);
 
-  menuGrid.innerHTML = items.map((item) => {
+  menuGrid.innerHTML = items.map((item, idx) => {
     const title = currentLang === 'es' ? item.titleEs : item.titleEn;
     const desc = currentLang === 'es' ? item.descEs : item.descEn;
     const badge = currentLang === 'es' ? item.badgeEs : item.badgeEn;
-    const truckLabel = currentLang === 'es' ? 'EN EL TRUCK' : 'TRUCK PRICE';
-    const appsLabel = currentLang === 'es' ? 'EN APPS' : 'ON APPS';
+    const truckLabel = currentLang === 'es' ? 'En el truck' : 'At the truck';
+    const appsLabel = currentLang === 'es' ? 'En apps' : 'On apps';
     const orderLabel = currentLang === 'es' ? 'Pedir por WhatsApp' : 'Order on WhatsApp';
     const waText = encodeURIComponent(
       currentLang === 'es'
-        ? `Hola King Hot Dog, quiero pedir: ${title} (${item.price})`
-        : `Hi King Hot Dog, I want to order: ${title} (${item.price})`
+        ? `¡Hola King Hot Dog! Quiero pedir: ${title} 🌭`
+        : `Hi King Hot Dog! I'd like to order: ${title} 🌭`
     );
 
     return `
-      <article class="ticket">
+      <article class="ticket" style="--ticket-delay:${idx * 80}ms">
         <div class="clip" aria-hidden="true"></div>
         <div class="ticket-paper">
           <div class="menu-card-top">
@@ -444,6 +444,14 @@ function renderMenu() {
       </article>
     `;
   }).join('');
+
+  menuGrid.querySelectorAll('.ticket').forEach((ticket) => {
+    ticket.addEventListener('mouseenter', () => {
+      ticket.classList.remove('is-swinging');
+      void ticket.offsetWidth;
+      ticket.classList.add('is-swinging');
+    });
+  });
 }
 
 menuTabs?.addEventListener('click', (e) => {
