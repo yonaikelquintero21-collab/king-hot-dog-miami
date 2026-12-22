@@ -2052,10 +2052,10 @@ button {
 
 .review-seal {
   position: absolute;
-  top: -12px;
-  right: -10px;
-  width: 44px;
-  height: 44px;
+  top: -14px;
+  right: -12px;
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
   clip-path: polygon(50% 0%,61% 6%,75% 4%,82% 15%,95% 20%,94% 35%,100% 48%,94% 61%,96% 76%,83% 83%,76% 96%,62% 94%,50% 100%,38% 94%,24% 96%,17% 83%,4% 76%,6% 61%,0% 48%,6% 35%,5% 20%,18% 15%,25% 4%,39% 6%);
@@ -2114,7 +2114,7 @@ button {
 }
 
 .review-stars {
-  color: #f2b11c;
+  color: var(--color-van);
   letter-spacing: 0.08em;
   font-size: 0.95rem;
 }
@@ -2124,7 +2124,6 @@ button {
   font-size: 0.95rem;
   line-height: 1.5;
   color: rgba(31, 27, 27, 0.85);
-  flex: 1;
 }
 
 .review-author {
