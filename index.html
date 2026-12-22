@@ -393,28 +393,16 @@
     <div class="container">
       <div class="menu-top" data-reveal>
         <div>
-          <span class="eyebrow eyebrow--gold" data-i18n="menuEyebrow">EL MENÚ DEL TRUCK</span>
-          <h2 class="h-display section-h2" data-i18n="menuTitle">CERO PRECIOS LOCOS</h2>
+          <p class="eyebrow" style="color: var(--color-van); padding-inline: 0;" data-i18n="menuEyebrow">El menú del truck</p>
+          <h2 class="h-display section-h2" style="color: var(--color-asphalt); font-size: clamp(2.4rem, 7vw, 4.4rem);" data-i18n="menuTitle">Cero precios locos</h2>
           <p class="menu-subtitle" data-i18n="menuSub">
             Pide directo por WhatsApp y pagas el precio del truck. En las apps de delivery el mismo plato cuesta hasta 20% más.
           </p>
-        </div>
-        <div class="menu-apps-links">
-          <span data-i18n="menuPreferApp">¿Prefieres app?</span>
-          <a href="https://www.ubereats.com/store/king-hot-dog-miami-10850-quail-roost-dr/IxebOg8dTmGvv4Pm8XoRcQ" target="_blank" rel="noopener noreferrer" class="app-mini-link">Uber Eats</a>
-          <a href="https://www.doordash.com/store/king-hot-dog-miami-cutler-bay-50999917/" target="_blank" rel="noopener noreferrer" class="app-mini-link">DoorDash</a>
-        </div>
-      </div>
-
-      <div class="menu-controls" data-reveal>
-        <div class="menu-tabs" id="menuTabs" role="tablist">
-          <button type="button" class="menu-tab is-active" data-cat="all" data-i18n="catAll">Todo</button>
-          <button type="button" class="menu-tab" data-cat="combos" data-i18n="catCombos">Combos</button>
-          <button type="button" class="menu-tab" data-cat="perros" data-i18n="catPerros">Perros</button>
-          <button type="button" class="menu-tab" data-cat="hamburguesas" data-i18n="catBurgers">Hamburguesas</button>
-          <button type="button" class="menu-tab" data-cat="pepitos" data-i18n="catPepitos">Pepitos</button>
-          <button type="button" class="menu-tab" data-cat="cachapas" data-i18n="catCachapas">Cachapas</button>
-          <button type="button" class="menu-tab" data-cat="picar" data-i18n="catPicar">Para picar</button>
+          <div class="menu-apps-links">
+            <span data-i18n="menuPreferApp">¿Prefieres app? También estamos en</span>
+            <a href="https://www.ubereats.com/store/king-hot-dog-miami-10850-quail-roost-dr/IxebOg8dTmGvv4Pm8XoRcQ" target="_blank" rel="noopener noreferrer" class="app-pill app-pill--uber">Uber Eats</a>
+            <a href="https://www.doordash.com/store/king-hot-dog-miami-cutler-bay-50999917/" target="_blank" rel="noopener noreferrer" class="app-pill app-pill--dd">DoorDash</a>
+          </div>
         </div>
         <div class="carousel-btns">
           <button type="button" class="carousel-btn" id="menuPrev" aria-label="Anterior">←</button>
@@ -422,12 +410,26 @@
         </div>
       </div>
 
+      <div class="menu-tabs" id="menuTabs" role="tablist" aria-label="Categorías" data-reveal>
+        <button type="button" class="menu-tab is-active" data-cat="all" data-i18n="catAll">Todo</button>
+        <button type="button" class="menu-tab" data-cat="combos" data-i18n="catCombos">Combos</button>
+        <button type="button" class="menu-tab" data-cat="perros" data-i18n="catPerros">Perros</button>
+        <button type="button" class="menu-tab" data-cat="hamburguesas" data-i18n="catBurgers">Hamburguesas</button>
+        <button type="button" class="menu-tab" data-cat="pepitos" data-i18n="catPepitos">Pepitos</button>
+        <button type="button" class="menu-tab" data-cat="cachapas" data-i18n="catCachapas">Cachapas</button>
+        <button type="button" class="menu-tab" data-cat="picar" data-i18n="catPicar">Para picar</button>
+      </div>
+    </div>
+
+    <div class="rail-stage" id="railStage">
       <div class="rail" aria-hidden="true"></div>
       <div class="ticket-track" id="menuGrid"></div>
+    </div>
 
-      <div class="drinks-banner" data-i18n="drinksBanner">
-        Bebidas · $2–3 · Frescolita, Maltín Polar, Coca-Cola, Fanta y Sprite · Chicha venezolana 16 oz
-      </div>
+    <div class="container">
+      <p class="drinks-banner" data-i18n="drinksBanner">
+        <strong style="color: var(--color-van);">Bebidas · $2–3 ·</strong> Frescolita, Maltín Polar, Coca-Cola, Fanta y Sprite · Chicha venezolana 16 oz
+      </p>
     </div>
   </section>
 
