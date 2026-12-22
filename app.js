@@ -102,22 +102,22 @@ const MENU_ITEMS = [
 ];
 
 const ZONES = [
-  { name: 'Cutler Bay', time: '5 min', dist: '1 mi', x: 145, y: 305 },
-  { name: 'Palmetto Bay', time: '12 min', dist: '4 mi', x: 175, y: 270 },
-  { name: 'Pinecrest', time: '18 min', dist: '8 mi', x: 190, y: 235 },
-  { name: 'Kendall', time: '20 min', dist: '9 mi', x: 140, y: 230 },
-  { name: 'West Kendall', time: '24 min', dist: '11 mi', x: 90, y: 235 },
-  { name: 'Homestead', time: '22 min', dist: '12 mi', x: 95, y: 345 },
-  { name: 'Florida City', time: '26 min', dist: '14 mi', x: 75, y: 370 },
-  { name: 'South Miami', time: '25 min', dist: '12 mi', x: 195, y: 205 },
-  { name: 'Coral Gables', time: '32 min', dist: '15 mi', x: 205, y: 180 },
-  { name: 'Westchester', time: '30 min', dist: '14 mi', x: 145, y: 175 },
-  { name: 'Little Havana', time: '38 min', dist: '17 mi', x: 220, y: 155 },
-  { name: 'Brickell', time: '40 min', dist: '18 mi', x: 245, y: 155 },
-  { name: 'Doral', time: '49 min', dist: '20 mi', x: 120, y: 115 },
-  { name: 'Hialeah', time: '45 min', dist: '22 mi', x: 165, y: 80 },
-  { name: 'Wynwood', time: '42 min', dist: '20 mi', x: 242, y: 120 },
-  { name: 'Miami Beach', time: '48 min', dist: '24 mi', x: 292, y: 135 }
+  { name: 'Cutler Bay', time: '5 min', dist: '1 mi', x: 154.5, y: 378.6, anchor: 'start', lx: 160.5, ly: 382.1 },
+  { name: 'Palmetto Bay', time: '12 min', dist: '4 mi', x: 178.2, y: 336.6, anchor: 'start', lx: 184.2, ly: 340.1 },
+  { name: 'Pinecrest', time: '18 min', dist: '8 mi', x: 192.7, y: 294.7, anchor: 'start', lx: 198.7, ly: 302.2 },
+  { name: 'Kendall', time: '20 min', dist: '9 mi', x: 184.5, y: 283.7, anchor: 'end', lx: 178.5, ly: 284.2 },
+  { name: 'West Kendall', time: '24 min', dist: '11 mi', x: 90.9, y: 293.8, anchor: 'end', lx: 84.9, ly: 297.3 },
+  { name: 'Homestead', time: '22 min', dist: '12 mi', x: 39.1, y: 476.2, anchor: 'start', lx: 45.1, ly: 477.7 },
+  { name: 'Florida City', time: '26 min', dist: '14 mi', x: 37.3, y: 494.5, anchor: 'start', lx: 43.3, ly: 501 },
+  { name: 'South Miami', time: '25 min', dist: '12 mi', x: 206.4, y: 258.2, anchor: 'start', lx: 212.4, ly: 261.7 },
+  { name: 'Coral Gables', time: '32 min', dist: '15 mi', x: 229.1, y: 245.4, anchor: 'start', lx: 235.1, ly: 248.9 },
+  { name: 'Westchester', time: '30 min', dist: '14 mi', x: 175.5, y: 214.4, anchor: 'start', lx: 181.5, ly: 217.9 },
+  { name: 'Little Havana', time: '38 min', dist: '17 mi', x: 273.6, y: 204.4, anchor: 'end', lx: 267.6, ly: 204.9 },
+  { name: 'Brickell', time: '40 min', dist: '18 mi', x: 298.2, y: 209.8, anchor: 'start', lx: 304.2, ly: 220.3 },
+  { name: 'Doral', time: '49 min', dist: '20 mi', x: 150, y: 156, anchor: 'start', lx: 156, ly: 159.5 },
+  { name: 'Hialeah', time: '45 min', dist: '22 mi', x: 220, y: 121.3, anchor: 'start', lx: 226, ly: 124.8 },
+  { name: 'Wynwood', time: '42 min', dist: '20 mi', x: 291.8, y: 172.4, anchor: 'end', lx: 285.8, ly: 175.9 },
+  { name: 'Miami Beach', time: '48 min', dist: '24 mi', x: 352.7, y: 182.5, anchor: 'end', lx: 346.7, ly: 186 }
 ];
 
 const I18N = {
@@ -189,9 +189,11 @@ const I18N = {
     catCachapas: 'Cachapas',
     catPicar: 'Para picar',
     drinksBanner: 'Bebidas · $2–3 · Frescolita, Maltín Polar, Coca-Cola, Fanta y Sprite · Chicha venezolana 16 oz',
-    tueEyebrow: 'TODOS LOS MARTES',
-    tueTitle: '¿VAS A PELAR ESA GANGA?',
-    tueDesc: '2 hamburguesas de carne o pollo + 2 refrescos de lata + una orden de papitas',
+    tueEyebrow: 'Todos los martes',
+    tueTitle: '¿Vas a pelar esa ganga?',
+    tueItem1: '2 hamburguesas de carne o pollo',
+    tueItem2: '+ 2 refrescos de lata',
+    tueItem3: '+ una orden de papitas',
     tueStatus: '¡Hoy es martes! Ya está activo desde las 6 PM.',
     tueCta: 'Apártame el combo',
     founderBadge: 'Gerardo · el perrero',
@@ -294,9 +296,11 @@ const I18N = {
     catCachapas: 'Cachapas',
     catPicar: 'Sides',
     drinksBanner: 'Drinks · $2–3 · Frescolita, Maltín Polar, Coca-Cola, Fanta & Sprite · Venezuelan Chicha 16 oz',
-    tueEyebrow: 'EVERY TUESDAY',
-    tueTitle: 'DON’T MISS THIS DEAL',
-    tueDesc: '2 beef or chicken burgers + 2 canned sodas + 1 order of fries',
+    tueEyebrow: 'Every Tuesday',
+    tueTitle: 'Don’t miss this deal',
+    tueItem1: '2 beef or chicken burgers',
+    tueItem2: '+ 2 canned sodas',
+    tueItem3: '+ an order of fries',
     tueStatus: 'Today is Tuesday! Live starting at 6 PM.',
     tueCta: 'Hold my combo',
     founderBadge: 'Gerardo · the perrero',
@@ -346,8 +350,8 @@ const zoneSearch = document.getElementById('zoneSearch');
 const zoneResultTitle = document.getElementById('zoneResultTitle');
 const zoneResultMeta = document.getElementById('zoneResultMeta');
 const zoneWaBtn = document.getElementById('zoneWaBtn');
-const mapTargetPin = document.getElementById('mapTargetPin');
-const mapTargetLabel = document.getElementById('mapTargetLabel');
+const mapCityPins = document.getElementById('mapCityPins');
+const mapMiniVan = document.getElementById('mapMiniVan');
 const mapRouteLine = document.getElementById('mapRouteLine');
 const guestsSlider = document.getElementById('guestsSlider');
 const guestsCount = document.getElementById('guestsCount');
@@ -470,7 +474,31 @@ document.getElementById('menuNext')?.addEventListener('click', () => {
   menuGrid.scrollBy({ left: 310, behavior: 'smooth' });
 });
 
-/* Render Zones */
+/* Render Zones & Interactive Map Pins */
+function renderMapPins() {
+  if (!mapCityPins) return;
+  mapCityPins.innerHTML = ZONES.map((z) => {
+    const active = z.name === selectedZone.name;
+    return `
+      <g class="map-pin" data-zone="${z.name}" style="cursor:pointer;">
+        <circle cx="${z.x}" cy="${z.y}" r="${active ? 5 : 3.5}" fill="${active ? '#f2b11c' : '#fff6e3'}" fill-opacity="${active ? '1' : '.7'}" />
+        <text x="${z.lx}" y="${z.ly}" text-anchor="${z.anchor}" font-size="9.5" font-weight="700" fill="${active ? '#f8c51f' : '#fff6e3'}" fill-opacity="${active ? '1' : '0.5'}">${z.name}</text>
+      </g>
+    `;
+  }).join('');
+}
+
+mapCityPins?.addEventListener('click', (e) => {
+  const pin = e.target.closest('.map-pin');
+  if (!pin) return;
+  const found = ZONES.find((z) => z.name === pin.dataset.zone);
+  if (found) {
+    selectedZone = found;
+    renderZones(zoneSearch.value);
+    updateZoneDisplay();
+  }
+});
+
 function renderZones(filter = '') {
   const q = filter.trim().toLowerCase();
   const filtered = ZONES.filter((z) => z.name.toLowerCase().includes(q));
@@ -495,13 +523,10 @@ function updateZoneDisplay() {
   );
   zoneWaBtn.href = `${WA_BASE}${msg}`;
 
-  mapTargetPin.setAttribute('cx', selectedZone.x);
-  mapTargetPin.setAttribute('cy', selectedZone.y);
   mapRouteLine.setAttribute('x2', selectedZone.x);
   mapRouteLine.setAttribute('y2', selectedZone.y);
-  mapTargetLabel.setAttribute('x', selectedZone.x > 220 ? selectedZone.x - 80 : selectedZone.x + 14);
-  mapTargetLabel.setAttribute('y', selectedZone.y + 4);
-  mapTargetLabel.textContent = selectedZone.name.toUpperCase();
+  mapMiniVan?.setAttribute('transform', `translate(${selectedZone.x} ${selectedZone.y})`);
+  renderMapPins();
 }
 
 zonePills?.addEventListener('click', (e) => {

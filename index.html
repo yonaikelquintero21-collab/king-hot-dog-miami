@@ -437,20 +437,32 @@
   <section class="section-sun">
     <div class="container tuesday-grid">
       <div data-reveal>
-        <span class="eyebrow eyebrow--dark" data-i18n="tueEyebrow">TODOS LOS MARTES</span>
-        <h2 class="h-display section-h2" data-i18n="tueTitle">¿VAS A PELAR ESA GANGA?</h2>
-        <p style="font-size: 1.15rem; font-weight: 600; margin: 0.9rem 0 0;" data-i18n="tueDesc">
-          2 hamburguesas de carne o pollo + 2 refrescos de lata + una orden de papitas
-        </p>
-        <div class="tuesday-price">$19.99</div>
-        <div class="tuesday-status" id="tuesdayStatus" data-i18n="tueStatus">¡Hoy es martes! Ya está activo desde las 6 PM.</div>
-        <div>
-          <a href="https://wa.me/16452342162?text=Hola%20King%20Hot%20Dog%2C%20ap%C3%A1rtame%20el%20combo%20de%20los%20martes%20de%20%2419.99" target="_blank" rel="noopener noreferrer" class="btn btn--red" data-i18n="tueCta">Apártame el combo</a>
+        <div class="tuesday-brush-wrap">
+          <span class="brush tuesday-brush" aria-hidden="true"></span>
+          <p class="h-display tuesday-eyebrow" data-i18n="tueEyebrow">Todos los martes</p>
+        </div>
+        <h2 class="h-display tuesday-title" data-i18n="tueTitle">¿Vas a pelar esa ganga?</h2>
+        <ul class="tuesday-list">
+          <li data-i18n="tueItem1">2 hamburguesas de carne o pollo</li>
+          <li data-i18n="tueItem2">+ 2 refrescos de lata</li>
+          <li data-i18n="tueItem3">+ una orden de papitas</li>
+        </ul>
+        <div class="tuesday-price-row">
+          <span class="h-display tuesday-price-badge">$19.99</span>
+          <span class="tuesday-status" id="tuesdayStatus" data-i18n="tueStatus">¡Hoy es martes! Ya está activo desde las 6 PM.</span>
+        </div>
+        <div style="margin-top: 1.75rem;">
+          <a href="https://wa.me/16452342162?text=%C2%A1Hola%20King%20Hot%20Dog!%20Quiero%20el%20combo%20del%20martes%20%F0%9F%8D%94%F0%9F%8D%94" target="_blank" rel="noopener noreferrer" class="btn btn--red">
+            <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; flex-shrink: 0;" aria-hidden="true" fill="currentColor">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" />
+            </svg>
+            <span data-i18n="tueCta">Apártame el combo</span>
+          </a>
         </div>
       </div>
 
       <div class="tuesday-flyer" data-reveal>
-        <img src="./img/martes.webp" alt="Promo de los martes King Hot Dog" loading="lazy" />
+        <img src="./img/martes.webp" alt="Flyer de King Hot Dog: todos los martes, 2 hamburguesas, 2 refrescos y papitas por $19.99" loading="lazy" />
       </div>
     </div>
   </section>
@@ -602,17 +614,40 @@
       </div>
 
       <div class="miami-map-card" data-reveal>
-        <svg viewBox="0 0 360 400" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa de cobertura en Miami-Dade">
-          <rect width="360" height="400" rx="14" fill="#181414" />
-          <path d="M265 0H360V400H210C220 350 245 310 255 250C265 190 270 110 265 0Z" fill="#182a3b" />
-          <path d="M70 370L135 285L175 215L210 130L235 45" stroke="#473c3c" stroke-width="5" fill="none" stroke-linecap="round" />
-          <path d="M40 165H260" stroke="#473c3c" stroke-width="4" fill="none" />
-          <path d="M55 250H250" stroke="#473c3c" stroke-width="3" fill="none" />
-          <line id="mapRouteLine" class="route" x1="145" y1="305" x2="120" y2="115" stroke="#f2b11c" stroke-width="3.5" stroke-dasharray="6 5" />
-          <circle cx="145" cy="305" r="10" fill="#a3191b" stroke="#fff6e3" stroke-width="2.5" />
-          <text x="160" y="309" fill="#fff6e3" font-family="League Spartan, sans-serif" font-weight="800" font-size="11">BASE · CUTLER BAY</text>
-          <circle id="mapTargetPin" cx="120" cy="115" r="9" fill="#f2b11c" stroke="#3a0709" stroke-width="2.5" />
-          <text id="mapTargetLabel" x="134" y="119" fill="#f8c51f" font-family="League Spartan, sans-serif" font-weight="800" font-size="12">DORAL</text>
+        <svg viewBox="0 0 400 520" style="width: 100%; height: auto; border-radius: 14px;" role="img" aria-label="Mapa de Miami-Dade">
+          <defs>
+            <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+              <path d="M14 0H0V14" fill="none" stroke="#fff6e3" stroke-opacity=".05" stroke-width="1" />
+            </pattern>
+            <clipPath id="landclip">
+              <path d="M0.0 0.0 L366.4 0.0 L362.7 54.7 L354.5 77.5 L327.3 82.1 L309.1 118.6 L306.4 155.1 L302.7 182.5 L301.8 200.7 L290.9 218.9 L263.6 237.2 L245.5 255.4 L222.7 282.8 L204.5 310.2 L195.5 337.5 L181.8 364.9 L170.0 392.3 L165.5 428.8 L163.6 465.3 L150.0 501.8 L136.4 520.0 L0.0 520.0 Z" />
+            </clipPath>
+          </defs>
+          <rect width="400" height="520" fill="#16274e" />
+          <path d="M0.0 0.0 L366.4 0.0 L362.7 54.7 L354.5 77.5 L327.3 82.1 L309.1 118.6 L306.4 155.1 L302.7 182.5 L301.8 200.7 L290.9 218.9 L263.6 237.2 L245.5 255.4 L222.7 282.8 L204.5 310.2 L195.5 337.5 L181.8 364.9 L170.0 392.3 L165.5 428.8 L163.6 465.3 L150.0 501.8 L136.4 520.0 L0.0 520.0 Z" fill="#2e2828" />
+          <rect width="400" height="520" fill="url(#grid)" clip-path="url(#landclip)" />
+          <path d="M350.0 82.1 L363.6 82.1 L363.6 109.5 L359.1 155.1 L356.4 182.5 L352.7 205.3 L340.9 200.7 L343.6 155.1 L345.5 109.5 Z" fill="#2e2828" />
+          <path d="M327.3 250.9 L333.6 273.7 L327.3 296.5 L316.4 273.7 Z" fill="#2e2828" />
+          <path d="M190.9 282.8 L172.7 218.9 L172.7 155.1 L200.0 91.2 L290.9 54.7" fill="none" stroke="#f8c51f" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M118.2 191.6 L200.0 191.6 L290.9 196.1" fill="none" stroke="#f8c51f" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M36.4 492.6 L136.4 401.4 L145.5 364.9 L172.7 328.4 L190.9 282.8 L227.3 246.3 L281.8 218.9 L295.5 200.7" fill="none" stroke="#f8c51f" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M45.5 492.6 L90.9 401.4 L100.0 282.8 L118.2 218.9 L127.3 155.1 L200.0 36.5" fill="none" stroke="#f8c51f" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M281.8 218.9 L290.9 127.7 L318.2 0.0" fill="none" stroke="#f8c51f" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <g id="mapCityPins"></g>
+          <line id="mapRouteLine" class="route" x1="139.1" y1="362.2" x2="150" y2="156" stroke="#f2b11c" stroke-width="3.5" stroke-dasharray="6 5" />
+          <g transform="translate(139.1 362.2)">
+            <circle r="10" fill="#a3191b" stroke="#f2b11c" stroke-width="2.5" />
+            <path d="M-5.5 -1.5 L-3 1.5 L0 -3.5 L3 1.5 L5.5 -1.5 L4.5 3.5 H-4.5 Z" fill="#f2b11c" />
+          </g>
+          <g id="mapMiniVan" transform="translate(150 156)" style="transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+            <g transform="scale(1.35) translate(-13 -27)">
+              <path d="M2 6 Q2 2 6 2 H17 Q20 2 22 5 L25 9 Q26 10 26 12 V16 H2 Z" fill="#a3191b" stroke="#3a0709" stroke-width="1.4" />
+              <path d="M17 4 H19.5 Q20.5 4 21.3 5.2 L23.4 8.6 H17 Z" fill="#cfe4f2" />
+              <circle cx="7" cy="16.5" r="2.7" fill="#1f1b1b" stroke="#ddd" stroke-width="1" />
+              <circle cx="20.5" cy="16.5" r="2.7" fill="#1f1b1b" stroke="#ddd" stroke-width="1" />
+              <text x="11" y="12.5" font-size="5.5" font-weight="900" fill="#f2b11c" text-anchor="middle">#1</text>
+            </g>
+          </g>
         </svg>
         <div class="miami-map-caption" data-i18n="mapCaption">Mapa de Miami-Dade · Salimos desde Cutler Bay hacia todo el condado</div>
       </div>
