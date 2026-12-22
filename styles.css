@@ -1162,7 +1162,20 @@ button {
   border-radius: 16px;
   padding: 1.25rem 1rem;
   text-align: center;
+  opacity: 0;
+  transform: translateY(22px) scale(0.94);
+  transition: opacity 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
+
+.stats-grid.is-visible .stat-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.stats-grid.is-visible .stat-card:nth-child(1) { transition-delay: 0.15s; }
+.stats-grid.is-visible .stat-card:nth-child(2) { transition-delay: 0.35s; }
+.stats-grid.is-visible .stat-card:nth-child(3) { transition-delay: 0.55s; }
+.stats-grid.is-visible .stat-card:nth-child(4) { transition-delay: 0.75s; }
 
 .stat-card strong {
   display: block;
