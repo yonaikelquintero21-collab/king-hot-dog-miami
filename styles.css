@@ -1549,14 +1549,16 @@ button {
   padding-bottom: 1.75rem;
   padding-left: 20px;
   padding-right: 20px;
+  scroll-padding-inline: 20px;
   scrollbar-width: none;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
 }
 
 @media (min-width: 1200px) {
   .ticket-track {
     padding-left: calc(50vw - 580px);
     padding-right: calc(50vw - 580px);
+    scroll-padding-inline: calc(50vw - 580px);
   }
 }
 
