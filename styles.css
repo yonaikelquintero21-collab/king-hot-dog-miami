@@ -1936,20 +1936,21 @@ button {
 .founder-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 3rem;
   align-items: center;
   margin-bottom: 4.5rem;
 }
 
 @media (min-width: 860px) {
   .founder-grid {
-    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-columns: 0.95fr 1.05fr;
   }
 }
 
 .polaroid-wrap {
   position: relative;
-  max-width: 390px;
+  max-width: 470px;
+  width: 100%;
   margin-inline: auto;
 }
 
@@ -1957,7 +1958,7 @@ button {
   position: relative;
   border-radius: 6px;
   background: #fff;
-  padding: 0.75rem 0.75rem 3.5rem;
+  padding: 0.85rem 0.85rem 3.75rem;
   box-shadow: 0 26px 44px -18px rgba(58, 7, 9, 0.5);
   transform: rotate(-1.5deg);
 }
@@ -1972,10 +1973,10 @@ button {
 .polaroid figcaption {
   position: absolute;
   inset-inline: 0;
-  bottom: 0.95rem;
+  bottom: 1rem;
   text-align: center;
   font-family: var(--font-slab);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--color-van-deep);
 }
@@ -1983,40 +1984,51 @@ button {
 .founder-crown {
   position: absolute;
   right: -18px;
-  top: -26px;
-  height: 60px;
+  top: -28px;
+  height: 68px;
   width: auto;
   transform: rotate(12deg);
   filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.2));
   z-index: 3;
 }
 
-.brush {
-  display: inline-block;
-  background: var(--color-sun);
-  padding: 0.12rem 0.65rem;
-  clip-path: polygon(2% 12%, 98% 0%, 100% 70%, 96% 100%, 4% 92%, 0% 40%);
-}
-
 .founder-quote {
-  margin-top: 1.15rem;
-  padding: 1rem 1.25rem;
-  background: #fff;
-  border-left: 5px solid var(--color-van);
-  border-radius: 0 12px 12px 0;
+  margin: 1.5rem 0 0;
+  padding: 1.25rem 1.4rem;
+  background: rgba(248, 197, 31, 0.25);
+  border-left: 4px solid var(--color-van);
+  border-radius: 0 16px 16px 0;
   font-style: italic;
   font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--color-van-ink);
+  max-width: 48ch;
+}
+
+.founder-quote cite {
+  display: block;
+  margin-top: 0.65rem;
+  font-style: normal;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(58, 7, 9, 0.65);
 }
 
 .reviews-header {
-  text-align: center;
-  margin-bottom: 2.25rem;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.reviews-h2 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  color: var(--color-van-deep);
 }
 
 .reviews-header p {
-  margin: 0.5rem 0 0;
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: var(--color-van);
+  color: rgba(31, 27, 27, 0.65);
 }
 
 .reviews-grid {

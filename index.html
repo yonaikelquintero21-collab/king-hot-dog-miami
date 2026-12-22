@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=League+Spartan:wght@700;800;900&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <!-- Sticky Header -->
@@ -486,19 +486,23 @@
           </figure>
         </div>
         <div data-reveal>
-          <span class="eyebrow eyebrow--gold" data-i18n="founderEyebrow">EL REY DETRÁS DE LA VAN</span>
-          <h2 class="h-display section-h2" data-i18n="founderTitle">HECHO POR VENEZOLANOS, <span class="brush">COMO EN LA CALLE</span></h2>
-          <p style="font-size: 1.06rem; margin: 1rem 0 0;" data-i18n="founderStory">
-            Gerardo Garay salió de Yaracuy, Venezuela con una receta callejera en la cabeza y las ganas de no dejar morir el sabor de su tierra en Miami. Empezó llevando el carrito en una van hasta la puerta de la gente, y hoy su equipo sigue armando cada perro al momento, con repollo picadito, papitas al hilo, salsas de la casa y queso llanero rallado encima.
+          <p class="eyebrow" style="color: var(--color-van); padding-inline: 0;" data-i18n="founderEyebrow">EL REY DETRÁS DE LA VAN</p>
+          <h2 class="h-display section-h2" style="font-size: clamp(2.4rem, 6.5vw, 4.2rem);" data-i18n="founderTitle">HECHO POR VENEZOLANOS, COMO EN LA CALLE</h2>
+          <p style="font-size: 1.08rem; line-height: 1.65; margin: 1.15rem 0 0; color: rgba(31, 27, 27, 0.82); max-width: 48ch;" data-i18n="founderStory">
+            Gerardo Garay es de Yaracuy, Venezuela, y trajo a Miami el perro de los carritos de su tierra. Como no todo el mundo puede venir al truck, creó la van del perrero: si ves la van en la calle, párala, y si estás en tu casa, en tu oficina o en tu carro, te llega.
           </p>
-          <blockquote class="founder-quote" data-i18n="founderQuote">
-            “Aquí no vendemos comida rápida sin alma. Vendemos el perro que te comías saliendo de una fiesta en Venezuela, pero en tu casa en Miami.”
+          <blockquote class="founder-quote">
+            <span data-i18n="founderQuote">“Trabajamos con producto de excelente calidad: nuestras salsas orgánicas, nuestras ensaladas frescas, tus papitas al hilo, un quesito llanero espectacular.”</span>
+            <cite data-i18n="founderCite">Gerardo Garay · dueño de King Hot Dog Miami</cite>
           </blockquote>
         </div>
       </div>
 
       <div class="reviews-header" data-reveal>
-        <h2 class="h-display section-h2" data-i18n="reviewsTitle">36 RESEÑAS EN GOOGLE. LAS 36, DE 5 ESTRELLAS.</h2>
+        <h2 class="h-display reviews-h2">
+          <span data-i18n="reviewsTitle1">36 RESEÑAS EN GOOGLE.</span>
+          <span style="color: var(--color-van);" data-i18n="reviewsTitle2">LAS 36, DE 5 ESTRELLAS.</span>
+        </h2>
         <p data-i18n="reviewsSub">Y el King le respondió a cada una.</p>
       </div>
 
@@ -746,6 +750,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>
