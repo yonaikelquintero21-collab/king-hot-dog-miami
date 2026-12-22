@@ -393,7 +393,7 @@ button {
 
 .hero-grid {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
@@ -480,13 +480,11 @@ button {
 
 .hero-van-img {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   width: min(100%, 490px);
-  margin-bottom: -24px;
+  margin-bottom: -20px;
   filter: drop-shadow(0 14px 16px rgba(58, 7, 9, 0.28));
-  animation:
-    vanDriveIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both,
-    vanIdle 3.2s ease-in-out 1.2s infinite;
+  animation: vanDriveIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
 @keyframes sunRise {
@@ -691,7 +689,7 @@ button {
 
 .hero-road {
   position: relative;
-  z-index: 3;
+  z-index: 1;
   height: 44px;
   background: var(--color-asphalt);
   border-top: 3px solid var(--color-van-ink);
@@ -712,7 +710,7 @@ button {
   );
   background-size: 68px 4px;
   opacity: 0.9;
-  animation: roadScroll 0.65s linear infinite;
+  animation: roadScroll 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 forwards;
 }
 
 @keyframes roadScroll {
@@ -720,7 +718,7 @@ button {
     background-position: 0 0;
   }
   to {
-    background-position: -68px 0;
+    background-position: -272px 0;
   }
 }
 
