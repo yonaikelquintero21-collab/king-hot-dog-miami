@@ -356,24 +356,24 @@ button {
    ========================================================================== */
 .hero {
   position: relative;
-  background: linear-gradient(180deg, var(--color-sun) 0%, var(--color-sun) 52%, var(--color-flame) 100%);
-  padding-top: 2.5rem;
+  background: linear-gradient(180deg, #f8c51f 0%, #f8c51f 42%, #f48c16 100%);
+  padding-top: 3.25rem;
   padding-bottom: 0;
   overflow: hidden;
-  border-bottom: 3px solid var(--color-van-ink);
+  border-bottom: none;
 }
 
 .hero-watermark {
   position: absolute;
-  top: 0.5rem;
+  top: 1.5rem;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-slab);
   font-weight: 700;
-  font-size: clamp(6rem, 22vw, 18rem);
+  font-size: clamp(7rem, 25vw, 22rem);
   line-height: 0.85;
   color: transparent;
-  -webkit-text-stroke: 2px rgba(163, 25, 27, 0.13);
+  -webkit-text-stroke: 2px rgba(163, 25, 27, 0.14);
   pointer-events: none;
   user-select: none;
   white-space: nowrap;
@@ -382,11 +382,11 @@ button {
 
 .hero-skyline {
   position: absolute;
-  bottom: 42px;
+  bottom: 54px;
   left: 0;
   width: 100%;
   height: 150px;
-  opacity: 0.13;
+  opacity: 0.14;
   pointer-events: none;
   z-index: 0;
 }
@@ -397,14 +397,14 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  align-items: center;
+  align-items: end;
   padding-bottom: 0;
 }
 
 @media (min-width: 900px) {
   .hero-grid {
-    grid-template-columns: 1.02fr 1.08fr;
-    gap: 2.5rem;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2rem;
     padding-bottom: 0;
   }
 }
@@ -415,7 +415,7 @@ button {
   justify-content: center;
   align-items: flex-end;
   order: 2;
-  padding-top: 1rem;
+  padding-top: 2rem;
 }
 
 @media (min-width: 900px) {
@@ -426,28 +426,28 @@ button {
 
 .hero-sun-disc {
   position: absolute;
-  bottom: 18px;
-  width: min(76vw, 350px);
+  bottom: 0;
+  width: min(82vw, 430px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: linear-gradient(180deg, #ff9a2e 0%, #ef4b23 55%, #b81d1d 100%);
+  background: linear-gradient(180deg, #ff9d2e 0%, #f6791b 58%, #f8b423 100%);
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 54%,
-    transparent 54%,
-    transparent 57%,
-    #000 57%,
-    #000 65%,
-    transparent 65%,
-    transparent 69%,
-    #000 69%,
-    #000 76%,
-    transparent 76%,
-    transparent 81%,
-    #000 81%,
-    #000 88%,
-    transparent 88%,
+    #000 58%,
+    transparent 58%,
+    transparent 61%,
+    #000 61%,
+    #000 68%,
+    transparent 68%,
+    transparent 71.5%,
+    #000 71.5%,
+    #000 78%,
+    transparent 78%,
+    transparent 82%,
+    #000 82%,
+    #000 88.5%,
+    transparent 88.5%,
     transparent 93%,
     #000 93%,
     #000 100%
@@ -455,25 +455,25 @@ button {
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 54%,
-    transparent 54%,
-    transparent 57%,
-    #000 57%,
-    #000 65%,
-    transparent 65%,
-    transparent 69%,
-    #000 69%,
-    #000 76%,
-    transparent 76%,
-    transparent 81%,
-    #000 81%,
-    #000 88%,
-    transparent 88%,
+    #000 58%,
+    transparent 58%,
+    transparent 61%,
+    #000 61%,
+    #000 68%,
+    transparent 68%,
+    transparent 71.5%,
+    #000 71.5%,
+    #000 78%,
+    transparent 78%,
+    transparent 82%,
+    #000 82%,
+    #000 88.5%,
+    transparent 88.5%,
     transparent 93%,
     #000 93%,
     #000 100%
   );
-  opacity: 0.92;
+  opacity: 0.95;
   z-index: 0;
   animation: sunRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -481,9 +481,9 @@ button {
 .hero-van-img {
   position: relative;
   z-index: 4;
-  width: min(100%, 490px);
-  margin-bottom: -20px;
-  filter: drop-shadow(0 14px 16px rgba(58, 7, 9, 0.28));
+  width: min(100%, 540px);
+  margin-bottom: -14px;
+  filter: drop-shadow(0 12px 14px rgba(58, 7, 9, 0.25));
   animation: vanDriveIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
@@ -548,16 +548,16 @@ button {
 
 .hero-badge {
   position: absolute;
-  top: 6%;
-  right: 4%;
-  z-index: 4;
-  width: 96px;
-  height: 96px;
+  top: 22%;
+  right: 2%;
+  z-index: 5;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   background: var(--color-van);
-  color: var(--color-sun);
-  border: 3px solid var(--color-crown);
-  box-shadow: 3px 3px 0 var(--color-van-ink);
+  color: var(--color-cream);
+  border: 2.5px solid var(--color-crown);
+  box-shadow: 0 8px 16px rgba(58, 7, 9, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -629,16 +629,15 @@ button {
 }
 
 .hero-title {
-  font-size: clamp(2.7rem, 9.5vw, 5.4rem);
+  font-size: clamp(2.7rem, 9.5vw, 5.2rem);
   color: var(--color-van-deep);
-  text-shadow: 3px 3px 0 rgba(255, 246, 227, 0.55);
 }
 
 .hero-subtitle {
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 500;
   color: var(--color-van-ink);
-  max-width: 54ch;
+  max-width: 48ch;
   margin: 0;
 }
 
@@ -651,15 +650,15 @@ button {
 
 .hero-proof {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.85rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
   margin-top: 0.25rem;
 }
 
 .hero-stars {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--color-van-ink);
 }
 
@@ -675,11 +674,10 @@ button {
   color: var(--color-cream);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   letter-spacing: 0.05em;
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-pill);
-  border: 2px solid var(--color-van-ink);
   transition: transform 0.15s;
 }
 
@@ -690,9 +688,8 @@ button {
 .hero-road {
   position: relative;
   z-index: 1;
-  height: 44px;
+  height: 54px;
   background: var(--color-asphalt);
-  border-top: 3px solid var(--color-van-ink);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -703,13 +700,13 @@ button {
   height: 4px;
   background-image: repeating-linear-gradient(
     90deg,
-    var(--color-sun) 0,
-    var(--color-sun) 36px,
-    transparent 36px,
-    transparent 68px
+    #fff6e3 0,
+    #fff6e3 42px,
+    transparent 42px,
+    transparent 88px
   );
-  background-size: 68px 4px;
-  opacity: 0.9;
+  background-size: 88px 4px;
+  opacity: 0.95;
   animation: roadScroll 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 forwards;
 }
 
@@ -718,7 +715,7 @@ button {
     background-position: 0 0;
   }
   to {
-    background-position: -272px 0;
+    background-position: -352px 0;
   }
 }
 
