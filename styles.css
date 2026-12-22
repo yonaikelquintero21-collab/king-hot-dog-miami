@@ -1792,7 +1792,7 @@ button {
   display: inline-block;
 }
 
-.tuesday-brush {
+.tuesday-brush-wrap .tuesday-brush {
   position: absolute;
   inset: 0.25rem -1rem;
   background: var(--color-van);
