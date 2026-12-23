@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=League+Spartan:wght@700;800;900&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=13" />
+  <link rel="stylesheet" href="./styles.css?v=14" />
 </head>
 <body>
   <!-- Sticky Header -->
@@ -745,14 +745,23 @@
       </div>
 
       <div class="quote-builder" data-reveal>
+        <svg viewBox="0 0 64 44" class="builder-crown" aria-hidden="true">
+          <path d="M4 14 L18 26 L32 6 L46 26 L60 14 L54 40 L10 40 Z" fill="#f2b11c" stroke="#9a6409" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="4" cy="12" r="4" fill="#f2b11c" stroke="#9a6409" stroke-width="2" />
+          <circle cx="32" cy="5" r="4" fill="#f2b11c" stroke="#9a6409" stroke-width="2" />
+          <circle cx="60" cy="12" r="4" fill="#f2b11c" stroke="#9a6409" stroke-width="2" />
+          <circle cx="32" cy="30" r="4.5" fill="#1d3f95" />
+          <rect x="15" y="28" width="6" height="6" rx="1" fill="#c8202a" transform="rotate(45 18 31)" />
+          <rect x="43" y="28" width="6" height="6" rx="1" fill="#c8202a" transform="rotate(45 46 31)" />
+        </svg>
         <span class="builder-label" data-i18n="qOccasionLabel">¿QUÉ CELEBRAS?</span>
         <div class="occasion-grid" id="occasionGrid">
-          <button type="button" class="occasion-btn is-active" data-occasion="Cumpleaños">🎂 Cumpleaños</button>
-          <button type="button" class="occasion-btn" data-occasion="Oficina">💼 Oficina</button>
-          <button type="button" class="occasion-btn" data-occasion="Quinceañera">👑 Quinceañera</button>
-          <button type="button" class="occasion-btn" data-occasion="Boda">💍 Boda</button>
-          <button type="button" class="occasion-btn" data-occasion="Escuela">🎒 Escuela</button>
-          <button type="button" class="occasion-btn" data-occasion="Otro">🎉 Otro</button>
+          <button type="button" class="occasion-btn is-active" data-occasion="Cumpleaños"><span class="occ-ico">🎂</span><span data-i18n="occ1">Cumpleaños</span></button>
+          <button type="button" class="occasion-btn" data-occasion="Oficina"><span class="occ-ico">💼</span><span data-i18n="occ2">Oficina</span></button>
+          <button type="button" class="occasion-btn" data-occasion="Quinceañera"><span class="occ-ico">👑</span><span data-i18n="occ3">Quinceañera</span></button>
+          <button type="button" class="occasion-btn" data-occasion="Boda"><span class="occ-ico">💍</span><span data-i18n="occ4">Boda</span></button>
+          <button type="button" class="occasion-btn" data-occasion="Escuela"><span class="occ-ico">🎒</span><span data-i18n="occ5">Escuela</span></button>
+          <button type="button" class="occasion-btn" data-occasion="Otro"><span class="occ-ico">🎉</span><span data-i18n="occ6">Otro</span></button>
         </div>
 
         <div class="guests-header">
@@ -760,7 +769,7 @@
           <span class="guests-count" id="guestsCount">40</span>
         </div>
         <input type="range" id="guestsSlider" class="party-range" min="10" max="200" step="5" value="40" />
-        <p class="guests-calc" id="guestsCalc">Calcula unos 80 perros (2 por invitado, siempre hay quien repite).</p>
+        <p class="guests-calc" id="guestsCalc">Calcula unos <strong id="dogsAnimated">80</strong> perros (2 por invitado, siempre hay quien repite).</p>
 
         <div class="builder-inputs">
           <div>
@@ -823,6 +832,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=13"></script>
+  <script src="./app.js?v=14"></script>
 </body>
 </html>

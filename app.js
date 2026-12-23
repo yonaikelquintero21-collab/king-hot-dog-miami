@@ -605,17 +605,38 @@ playTelemundoBtn?.addEventListener('click', () => {
 });
 
 /* Catering Quote Builder (#fiestas) */
+let displayedDogs = 80;
+let dogsAnimFrame = null;
+
+function animateDogsCount(targetDogs) {
+  const startDogs = displayedDogs;
+  const startTime = performance.now();
+  const duration = 450;
+  if (dogsAnimFrame) cancelAnimationFrame(dogsAnimFrame);
+
+  function tick(now) {
+    const t = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - t, 2);
+    displayedDogs = Math.round(startDogs + (targetDogs - startDogs) * eased);
+    guestsCalc.innerHTML = currentLang === 'es'
+      ? `Calcula unos <strong>${displayedDogs}</strong> perros (2 por invitado, siempre hay quien repite).`
+      : `Estimate about <strong>${displayedDogs}</strong> hot dogs (2 per guest, someone always goes for seconds).`;
+    if (t < 1) {
+      dogsAnimFrame = requestAnimationFrame(tick);
+    }
+  }
+  dogsAnimFrame = requestAnimationFrame(tick);
+}
+
 function updateCateringQuote() {
   const guests = Number(guestsSlider.value);
   const dogs = guests * 2;
   guestsCount.textContent = guests;
-  guestsCalc.textContent = currentLang === 'es'
-    ? `Calcula unos ${dogs} perros (2 por invitado, siempre hay quien repite).`
-    : `Estimate about ${dogs} hot dogs (2 per guest, someone always goes for seconds).`;
+  animateDogsCount(dogs);
 
-  const crowdCount = Math.min(24, Math.max(4, Math.round(guests / 8)));
+  const crowdCount = Math.min(24, Math.max(4, Math.round(guests / 6)));
   hotdogCrowd.innerHTML = Array.from({ length: crowdCount }, (_, i) =>
-    `<span style="animation-delay:${i * 25}ms">🌭</span>`
+    `<span style="animation-delay:${i * 15}ms">🌭</span>`
   ).join('');
 
   const dateVal = eventDate.value || (currentLang === 'es' ? 'por definir' : 'TBD');
