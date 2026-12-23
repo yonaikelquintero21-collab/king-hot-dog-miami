@@ -102,15 +102,15 @@ const MENU_ITEMS = [
   {
     id: '#009',
     category: 'picar',
-    badgeEs: 'FULL CON TODO',
-    badgeEn: 'LOADED',
-    titleEs: 'PARRILLA VENEZOLANA',
-    titleEn: 'VENEZUELAN PARRILLA',
-    descEs: 'Carne a la parrilla, pollo, chuleta ahumada, chorizo, yuca y papas fritas, queso llanero, guasacaca y salsas de la casa.',
-    descEn: 'Grilled steak, chicken, smoked pork chop, chorizo, yuca & crispy fries, queso llanero, guasacaca & house sauces.',
+    badgeEs: 'CON PICAÑA',
+    badgeEn: 'WITH PICANHA',
+    titleEs: 'PARRILLA KING',
+    titleEn: 'PARRILLA KING',
+    descEs: 'Picaña a la plancha, pollo a la plancha, chorizo, ensalada (lechuga y tomate) y papitas fritas.',
+    descEn: 'Grilled picanha steak, grilled chicken, chorizo, fresh salad (lettuce & tomato) & French fries.',
     price: '$22',
     appPrice: '$26.40',
-    img: './img/parrilla.webp'
+    img: './img/parrilla.webp?v=2'
   }
 ];
 
