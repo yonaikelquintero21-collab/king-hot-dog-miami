@@ -759,6 +759,18 @@ function updateTuesdayCountdown() {
   }
 }
 
+/* Always start at top on load / reload (PC & Mobile) */
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
+window.addEventListener('pageshow', () => {
+  window.scrollTo(0, 0);
+});
+window.addEventListener('beforeunload', () => {
+  window.scrollTo(0, 0);
+});
+
 /* Initial Boot */
 initCheeseShreds();
 highlightToday();
