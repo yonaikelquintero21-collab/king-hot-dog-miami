@@ -814,7 +814,30 @@ window.addEventListener('pageshow', (e) => {
   }
 });
 
+/* Runtime Integrity & Security Hardening (PC & Mobile) */
+function hardenRuntime() {
+  if (typeof Object.freeze === 'function') {
+    MENU_ITEMS.forEach((item) => Object.freeze(item));
+    Object.freeze(MENU_ITEMS);
+    ZONES.forEach((z) => Object.freeze(z));
+    Object.freeze(ZONES);
+    Object.freeze(I18N.es);
+    Object.freeze(I18N.en);
+    Object.freeze(I18N);
+  }
+  document.querySelectorAll('a[target="_blank"]').forEach((link) => {
+    const rel = new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+    rel.add('noopener');
+    rel.add('noreferrer');
+    link.setAttribute('rel', Array.from(rel).join(' '));
+  });
+  document.querySelectorAll('img').forEach((img) => {
+    img.setAttribute('draggable', 'false');
+  });
+}
+
 /* Initial Boot */
+hardenRuntime();
 initCheeseShreds();
 highlightToday();
 updateTuesdayCountdown();
