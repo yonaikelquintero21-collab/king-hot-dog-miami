@@ -98,6 +98,19 @@ const MENU_ITEMS = [
     price: '$14',
     appPrice: '$16.80',
     img: './img/salchipapas.webp?v=2'
+  },
+  {
+    id: '#009',
+    category: 'picar',
+    badgeEs: 'FULL CON TODO',
+    badgeEn: 'LOADED',
+    titleEs: 'PARRILLA VENEZOLANA',
+    titleEn: 'VENEZUELAN PARRILLA',
+    descEs: 'Carne a la parrilla, pollo, chuleta ahumada, chorizo, yuca y papas fritas, queso llanero, guasacaca y salsas de la casa.',
+    descEn: 'Grilled steak, chicken, smoked pork chop, chorizo, yuca & crispy fries, queso llanero, guasacaca & house sauces.',
+    price: '$22',
+    appPrice: '$26.40',
+    img: './img/parrilla.webp'
   }
 ];
 
