@@ -2965,6 +2965,13 @@ button {
   color: rgba(58, 7, 9, 0.78);
 }
 
+.footer-hours-line {
+  font-size: 0.94rem !important;
+  font-weight: 700 !important;
+  color: var(--color-van-ink) !important;
+  line-height: 1.4;
+}
+
 .footer-apps {
   display: flex;
   flex-wrap: wrap;
