@@ -35,6 +35,7 @@ html {
   background: var(--color-sun);
   scroll-behavior: smooth;
   scroll-padding-top: 64px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -45,6 +46,13 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+a,
+button,
+input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 img {
@@ -307,49 +315,67 @@ button {
 }
 
 .header-cta {
+  display: none;
   padding: 0.45rem 1rem;
   font-size: 0.88rem;
-}
-
-.mobile-menu-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--color-van-deep);
-  color: var(--color-cream);
-  border: 1.5px solid var(--color-van-ink);
-}
-
-.mobile-drawer {
-  display: none;
-  background: var(--color-van-deep);
-  border-bottom: 2px solid var(--color-van-ink);
-  padding: 0.75rem 1.25rem 1.15rem;
-}
-
-.mobile-drawer.is-open {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.mobile-drawer a {
-  font-family: var(--font-display);
-  font-weight: 700;
-  text-transform: uppercase;
-  font-size: 1.05rem;
-  padding: 0.4rem 0;
-  border-bottom: 1px solid rgba(255, 246, 227, 0.15);
 }
 
 @media (min-width: 768px) {
   .main-nav {
     display: flex;
   }
-  .mobile-menu-btn {
+  .header-cta {
+    display: inline-flex;
+  }
+}
+
+.mobile-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+  background: var(--color-van);
+  border-top: 2px solid var(--color-van-ink);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.25);
+  animation: mobBarIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+@keyframes mobBarIn {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mob-bar-btn {
+  padding: 0.72rem 1rem;
+  font-size: 0.98rem;
+}
+
+.mob-bar-outline {
+  padding: 0.72rem 1rem;
+  font-size: 0.98rem;
+  background: transparent;
+  color: var(--color-cream);
+  border: 1.5px solid rgba(255, 246, 227, 0.48);
+}
+
+.mob-bar-outline:active,
+.mob-bar-btn:active {
+  transform: scale(0.97);
+}
+
+@media (min-width: 768px) {
+  .mobile-bottom-bar {
     display: none;
   }
 }
@@ -949,6 +975,7 @@ button {
   background: var(--color-van);
   color: var(--color-cream);
   padding-block: 5rem;
+  overflow-x: clip;
 }
 
 .section-van .section-h2 {
@@ -1802,6 +1829,7 @@ button {
   background: var(--color-sun);
   color: var(--color-van-ink);
   padding-block: 4.5rem;
+  overflow: hidden;
 }
 
 .tuesday-grid {
@@ -2971,6 +2999,10 @@ button {
    Mobile & Low-End Device Performance Optimizations (< 768px)
    ========================================================================== */
 @media (max-width: 767px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
   .brand-shield {
     width: 34px;
     height: 38px;
