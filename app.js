@@ -371,7 +371,7 @@ const eventDate = document.getElementById('eventDate');
 const eventZone = document.getElementById('eventZone');
 const cateringWaBtn = document.getElementById('cateringWaBtn');
 
-/* Scroll Reveal Observer */
+/* Scroll Reveal Observer (low threshold so tall sections trigger smoothly on small phones) */
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -381,7 +381,7 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.12 }
+  { threshold: 0.05, rootMargin: '0px 0px -40px 0px' }
 );
 document.querySelectorAll('[data-reveal], #railStage').forEach((el) => revealObserver.observe(el));
 
