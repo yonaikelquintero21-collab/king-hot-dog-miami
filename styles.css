@@ -2773,21 +2773,20 @@ button {
 }
 
 .guests-calc {
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: var(--color-van-ink);
-  background: rgba(248, 197, 31, 0.25);
-  border-left: 4px solid var(--color-van);
-  border-radius: 0 12px 12px 0;
-  padding: 0.65rem 0.9rem;
-  margin: 0.35rem 0 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-asphalt);
+  background: rgba(248, 197, 31, 0.26);
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+  margin: 0.45rem 0 1.25rem;
 }
 
 .guests-calc strong {
   color: var(--color-van);
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
 }
 
 .builder-inputs {
