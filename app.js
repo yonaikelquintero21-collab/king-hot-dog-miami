@@ -228,7 +228,7 @@ const I18N = {
     footTitle2: 'BASE',
     footBaseNote: 'La van sale de aquí y va a donde estés.',
     footTitle3: 'SÍGUENOS',
-    footFollowers: '7.3K seguidores',
+    footFollowers: '7.5K seguidores',
     footTitle4: 'TAMBIÉN EN APPS',
     footCopy: '© 2026 King Hot Dog Miami · Muérdelo sin remordimiento 🇻🇪'
   },
@@ -339,7 +339,7 @@ const I18N = {
     footTitle2: 'HOME BASE',
     footBaseNote: 'The van rolls out from here to wherever you are.',
     footTitle3: 'FOLLOW US',
-    footFollowers: '7.3K followers',
+    footFollowers: '7.5K followers',
     footTitle4: 'ALSO ON APPS',
     footCopy: '© 2026 King Hot Dog Miami · Bite it without regrets 🇻🇪'
   }
