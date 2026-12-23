@@ -2903,15 +2903,15 @@ button {
 }
 
 .site-footer.is-visible .footer-van {
-  animation: footerVanDrive 5.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s 1 forwards;
+  animation: footerVanDrive 8.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s 1 forwards;
 }
 
 .site-footer.is-visible .footer-road::after {
-  animation: footerLane 5.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s 1 forwards;
+  animation: footerLane 8.8s linear 0.2s 1 forwards;
 }
 
 @keyframes footerVanDrive {
-  0%, 35% {
+  0%, 45% {
     transform: translateX(40px);
   }
   100% {
@@ -2920,11 +2920,11 @@ button {
 }
 
 @keyframes footerLane {
-  0%, 35% {
+  from {
     background-position: 0 0;
   }
-  100% {
-    background-position: -1120px 0;
+  to {
+    background-position: -2400px 0;
   }
 }
 
