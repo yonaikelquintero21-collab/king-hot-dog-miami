@@ -535,6 +535,13 @@ function updateZoneDisplay(animate = true) {
   );
   zoneWaBtn.href = `${WA_BASE}${msg}`;
 
+  const resultBox = document.getElementById('zoneResultBox');
+  if (resultBox && animate) {
+    resultBox.classList.remove('is-updating');
+    void resultBox.offsetWidth;
+    resultBox.classList.add('is-updating');
+  }
+
   renderMapPins();
 
   if (!mapRouteLine || !mapMiniVan) return;
@@ -553,11 +560,11 @@ function updateZoneDisplay(animate = true) {
   mapRouteLine.style.strokeDasharray = `${totalLen}`;
   mapRouteLine.style.strokeDashoffset = `${totalLen}`;
 
-  const duration = 950;
+  const duration = 1850;
   const start = performance.now();
   function step(now) {
     const t = Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - t, 3);
+    const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const dist = totalLen * eased;
     mapRouteLine.style.strokeDashoffset = `${totalLen - dist}`;
     const pt = mapRouteLine.getPointAtLength(dist);
