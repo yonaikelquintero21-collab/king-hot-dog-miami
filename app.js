@@ -485,12 +485,13 @@ document.getElementById('menuNext')?.addEventListener('click', () => {
 });
 
 /* Render Zones & Interactive Map Pins */
-function renderMapPins() {
+function renderMapPins(arrived = false) {
   if (!mapCityPins) return;
   mapCityPins.innerHTML = ZONES.map((z) => {
     const active = z.name === selectedZone.name;
     return `
       <g class="map-pin" data-zone="${z.name}" style="cursor:pointer;">
+        ${active && arrived ? `<circle class="pin-pulse" cx="${z.x}" cy="${z.y}" r="6" fill="#f8c51f" />` : ''}
         <circle cx="${z.x}" cy="${z.y}" r="${active ? 5 : 3.5}" fill="${active ? '#f2b11c' : '#fff6e3'}" fill-opacity="${active ? '1' : '.7'}" />
         <text x="${z.lx}" y="${z.ly}" text-anchor="${z.anchor}" font-size="9.5" font-weight="700" fill="${active ? '#f8c51f' : '#fff6e3'}" fill-opacity="${active ? '1' : '0.5'}">${z.name}</text>
       </g>
@@ -542,7 +543,7 @@ function updateZoneDisplay(animate = true) {
     resultBox.classList.add('is-updating');
   }
 
-  renderMapPins();
+  renderMapPins(!animate);
 
   if (!mapRouteLine || !mapMiniVan) return;
   mapRouteLine.setAttribute('d', selectedZone.route);
@@ -571,6 +572,8 @@ function updateZoneDisplay(animate = true) {
     mapMiniVan.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
     if (t < 1) {
       mapAnimFrame = requestAnimationFrame(step);
+    } else {
+      renderMapPins(true);
     }
   }
   mapAnimFrame = requestAnimationFrame(step);
