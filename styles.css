@@ -768,8 +768,22 @@ button {
   font-weight: 500;
   line-height: 1.625;
   color: rgba(31, 27, 27, 0.8);
-  margin: 1rem 0 1.5rem;
+  margin: 1rem 0 1rem;
   max-width: 40ch;
+}
+
+.combo-vans-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(248, 197, 31, 0.35);
+  border: 1.5px solid var(--color-crown);
+  color: var(--color-van-deep);
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
 }
 
 .day-pills {
