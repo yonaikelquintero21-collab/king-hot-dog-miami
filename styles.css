@@ -32,19 +32,32 @@
 }
 
 html {
-  background: var(--color-sun);
+  background: var(--color-van);
   scroll-behavior: smooth;
   scroll-padding-top: 64px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  max-width: 100%;
+  overscroll-behavior-x: none;
 }
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   font-family: var(--font-sans);
   background-color: var(--color-cream);
   color: var(--color-asphalt);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+
+section,
+footer,
+header {
+  max-width: 100%;
   overflow-x: clip;
 }
 
@@ -717,6 +730,7 @@ button {
 .section-cream {
   background: var(--color-cream);
   padding-block: 4.5rem;
+  overflow: hidden;
 }
 
 .combo-grid {
@@ -3070,16 +3084,16 @@ button {
   }
 
   .tuesday-brush-wrap .tuesday-brush {
-    inset: 0.2rem -1.5rem 0.2rem -0.75rem;
+    inset: 0.2rem -0.5rem 0.2rem -0.5rem;
   }
 
   .polaroid-wrap {
-    max-width: 310px;
+    max-width: 300px;
   }
   .founder-crown {
-    right: -8px;
+    right: 0;
     top: -22px;
-    height: 50px;
+    height: 48px;
   }
 
   .reviews-grid {
@@ -3089,7 +3103,7 @@ button {
     width: 44px;
     height: 44px;
     top: -10px;
-    right: -4px;
+    right: 6px;
   }
 
   .tv-bezel {
