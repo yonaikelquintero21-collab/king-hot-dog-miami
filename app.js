@@ -106,8 +106,8 @@ const MENU_ITEMS = [
     badgeEn: 'WITH PICANHA',
     titleEs: 'PARRILLA KING',
     titleEn: 'PARRILLA KING',
-    descEs: 'Picaña a la plancha, pollo a la plancha, chorizo, queso a la plancha, ensalada (lechuga y tomate) y papitas fritas.',
-    descEn: 'Grilled picanha steak, grilled chicken, chorizo, grilled cheese, fresh salad (lettuce & tomato) & French fries.',
+    descEs: 'Picaña a la plancha, pollo a la plancha, chorizo, ensalada (lechuga y tomate) y papitas fritas.',
+    descEn: 'Grilled picanha steak, grilled chicken, chorizo, fresh salad (lettuce & tomato) & French fries.',
     price: '$22',
     appPrice: '$26.40',
     img: './img/parrilla.webp?v=4'
