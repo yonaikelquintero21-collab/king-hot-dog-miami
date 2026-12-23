@@ -2972,22 +2972,22 @@ button {
 }
 
 .site-footer .container {
-  max-width: 1200px;
+  max-width: 1360px;
 }
 
 .footer-main-split {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.75rem;
-  max-width: 1200px;
+  max-width: 1360px;
   margin: 0 auto 2.75rem;
   align-items: center;
 }
 
 @media (min-width: 960px) {
   .footer-main-split {
-    grid-template-columns: 1.38fr 1fr;
-    gap: 2rem;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 2.25rem;
     align-items: stretch;
   }
 }
