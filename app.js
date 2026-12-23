@@ -97,7 +97,7 @@ const MENU_ITEMS = [
     descEn: 'Crispy fries, sliced sausages, mayo, ketchup & mustard.',
     price: '$14',
     appPrice: '$16.80',
-    img: './img/salchipapas.webp'
+    img: './img/salchipapas.webp?v=2'
   }
 ];
 
