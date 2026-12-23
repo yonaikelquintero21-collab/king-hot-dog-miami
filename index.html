@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=League+Spartan:wght@700;800;900&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <!-- Sticky Header -->
@@ -612,34 +612,54 @@
     </div>
   </section>
 
-  <!-- Telemundo (#telemundo — Studio TV) -->
+  <!-- Telemundo (#telemundo — Studio TV & Vertical Phone) -->
   <section id="telemundo" class="studio">
     <div class="container telemundo-grid">
-      <div data-reveal>
+      <div class="tv-wrap" data-reveal>
         <div class="tv-bezel">
           <div class="tv-screen">
-            <video id="telemundoVideo" poster="./img/telemundo-set.webp" playsinline preload="metadata">
-              <source src="./video/telemundo-carlitos.mp4" type="video/mp4" />
-            </video>
+            <img src="./img/telemundo-set.webp" alt="Los presentadores de En Casa con Telemundo en el set, con perros de King Hot Dog en la mesa y Gerardo y su equipo detrás" loading="lazy" class="tv-photo" />
             <div class="scanlines" aria-hidden="true"></div>
-            <span class="live-badge"><span class="live-dot"></span>EN EL SET · KHD</span>
-            <div class="lower-third">EN CASA CON TELEMUNDO · King Hot Dog le dio de comer a todo el equipo · Agosto 2026</div>
+            <div class="tv-flash" aria-hidden="true"></div>
+            <span class="live-badge"><span class="live-dot"></span>EN EL SET</span>
+            <div class="lower-third-wrap">
+              <div class="lower-third">
+                <span class="lt-khd">KHD</span>
+                <span class="lt-info">
+                  <strong>En Casa con Telemundo</strong>
+                  <small>King Hot Dog le dio de comer a todo el equipo · Agosto 2026</small>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
+        <div class="tv-stand" aria-hidden="true"></div>
       </div>
 
-      <div data-reveal>
-        <span class="eyebrow eyebrow--gold" data-i18n="teleEyebrow">VISTO EN TELEMUNDO</span>
-        <h2 class="h-display section-h2" data-i18n="teleTitle">HASTA EN TELEMUNDO COMIERON PERROS DEL KING</h2>
-        <p style="margin: 1rem 0 0; color: rgba(255, 246, 227, 0.88);" data-i18n="teleDesc">
-          King Hot Dog le dio de comer a todo el equipo de En Casa con Telemundo en agosto de 2026.
-        </p>
-        <blockquote class="telemundo-quote" data-i18n="teleQuote">
-          “¡Esto sabe literalmente a la calle de Venezuela! No quedó ni un perro en la bandeja.” — Carlitos, En Casa con Telemundo
-        </blockquote>
-        <button type="button" class="btn btn--gold" id="playTelemundoBtn" style="margin-top: 1.25rem;" data-i18n="teleBtn">
-          🔊 Ver el video de Telemundo con sonido
-        </button>
+      <div class="tele-right" data-reveal>
+        <div>
+          <p class="eyebrow" style="color: var(--color-crown); padding-inline: 0;" data-i18n="teleEyebrow">Visto en Telemundo</p>
+          <h2 class="h-display section-h2" style="font-size: clamp(2.2rem, 5.5vw, 3.8rem);" data-i18n="teleTitle">Hasta en Telemundo comieron perros del King</h2>
+          <p style="margin: 1rem 0 0; font-size: 1.08rem; color: rgba(255, 246, 227, 0.78); max-width: 44ch;" data-i18n="teleDesc">
+            La van del perrero llegó al set de En Casa con Telemundo y le armó perros a todo el equipo del programa.
+          </p>
+          <blockquote class="telemundo-quote">
+            <span data-i18n="teleQuote">“Espectacular. Estamos felices en Telemundo que vinieron, que nos trajeron comidita para todo el equipo.”</span>
+            <footer data-i18n="teleCite">Carlitos · en el set de En Casa con Telemundo</footer>
+          </blockquote>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <video id="telemundoVideo" src="./video/telemundo-carlitos.mp4" poster="./img/telemundo-poster.webp" preload="none" playsinline></video>
+              <button type="button" class="phone-play-btn" id="playTelemundoBtn" aria-label="Ver el video de Telemundo con sonido">
+                <span>▶</span>
+              </button>
+            </div>
+          </div>
+          <p class="phone-caption" data-i18n="teleBtn">Míralo con sonido</p>
+        </div>
       </div>
     </div>
   </section>
@@ -798,6 +818,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=7"></script>
+  <script src="./app.js?v=9"></script>
 </body>
 </html>
