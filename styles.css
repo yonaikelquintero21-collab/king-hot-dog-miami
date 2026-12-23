@@ -2935,6 +2935,24 @@ button {
   height: auto;
   margin-bottom: 0.15rem;
   filter: drop-shadow(2px 3px 0 rgba(58, 7, 9, 0.35));
+  opacity: 0;
+  transform: scale(0.75) rotate(-8deg);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.site-footer.is-visible .footer-shield {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  animation: shieldFloat 3.6s ease-in-out 0.8s infinite;
+}
+
+@keyframes shieldFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
 }
 
 .footer-hero-title {
@@ -2943,6 +2961,14 @@ button {
   max-width: 18ch;
   margin: 0;
   text-shadow: 0 2px 0 rgba(255, 248, 232, 0.55);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease 0.12s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.site-footer.is-visible .footer-hero-title {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .sede-photo-showcase {
@@ -2958,8 +2984,30 @@ button {
   box-shadow: 0 12px 0 var(--color-van-ink);
   background: var(--color-van);
   opacity: 0;
-  transform: translateY(32px) scale(0.94);
-  transition: opacity 0.85s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  transform: translateY(36px) scale(0.93);
+  transition: opacity 0.85s ease 0.18s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, box-shadow 0.3s ease;
+}
+
+.sede-photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.32) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.site-footer.is-visible .sede-photo-card::after {
+  animation: truckShine 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.7s 1 forwards;
+}
+
+@keyframes truckShine {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
 }
 
 .site-footer.is-visible .sede-photo-card {
@@ -2994,13 +3042,23 @@ button {
   text-transform: uppercase;
   box-shadow: 0 4px 0 var(--color-van-ink);
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.55s ease 0.5s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+  transform: translateY(12px) scale(0.92);
+  transition: opacity 0.55s ease 0.55s, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s;
 }
 
 .site-footer.is-visible .sede-photo-badge {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  animation: qrBadgePulse 2.6s ease-in-out 1.2s infinite;
+}
+
+@keyframes qrBadgePulse {
+  0%, 100% {
+    box-shadow: 0 4px 0 var(--color-van-ink), 0 0 0 0 rgba(255, 198, 41, 0.55);
+  }
+  50% {
+    box-shadow: 0 4px 0 var(--color-van-ink), 0 0 0 8px rgba(255, 198, 41, 0);
+  }
 }
 
 .footer-cards-grid {
@@ -3028,6 +3086,18 @@ button {
   display: flex;
   flex-direction: column;
   gap: 1.05rem;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease 0.3s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+.footer-card--social {
+  transition-delay: 0.44s;
+}
+
+.site-footer.is-visible .footer-card {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .footer-card h3 {
@@ -3113,12 +3183,33 @@ button {
   border: 2px solid var(--color-van-ink);
   box-shadow: 0 3px 0 var(--color-van-ink);
   text-decoration: none;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+}
+
+.site-footer.is-visible .social-pill--ig {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 0.55s;
+}
+
+.site-footer.is-visible .social-pill--fb {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 0.65s;
+}
+
+.site-footer.is-visible .social-pill--tt {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 0.75s;
 }
 
 .social-pill:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.03);
   box-shadow: 0 5px 0 var(--color-van-ink);
+  transition-delay: 0s;
 }
 
 .social-pill--ig {
