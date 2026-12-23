@@ -561,7 +561,7 @@ function updateZoneDisplay(animate = true) {
   mapRouteLine.style.strokeDasharray = `${totalLen}`;
   mapRouteLine.style.strokeDashoffset = `${totalLen}`;
 
-  const duration = 1850;
+  const duration = 2800;
   const start = performance.now();
   function step(now) {
     const t = Math.min(1, (now - start) / duration);
