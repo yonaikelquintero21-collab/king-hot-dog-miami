@@ -628,6 +628,26 @@ function animateDogsCount(targetDogs) {
   dogsAnimFrame = requestAnimationFrame(tick);
 }
 
+function syncHotdogCrowd(targetCount) {
+  if (!hotdogCrowd) return;
+  const activeDogs = Array.from(hotdogCrowd.querySelectorAll('span:not(.is-leaving)'));
+  const current = activeDogs.length;
+
+  if (targetCount > current) {
+    for (let i = current; i < targetCount; i++) {
+      const span = document.createElement('span');
+      span.textContent = '🌭';
+      hotdogCrowd.appendChild(span);
+    }
+  } else if (targetCount < current) {
+    for (let i = current - 1; i >= targetCount; i--) {
+      const el = activeDogs[i];
+      el.classList.add('is-leaving');
+      setTimeout(() => el.remove(), 220);
+    }
+  }
+}
+
 function updateCateringQuote() {
   const guests = Number(guestsSlider.value);
   const dogs = guests * 2;
@@ -635,9 +655,7 @@ function updateCateringQuote() {
   animateDogsCount(dogs);
 
   const crowdCount = Math.min(24, Math.max(4, Math.round(guests / 6)));
-  hotdogCrowd.innerHTML = Array.from({ length: crowdCount }, (_, i) =>
-    `<span style="animation-delay:${i * 15}ms">🌭</span>`
-  ).join('');
+  syncHotdogCrowd(crowdCount);
 
   const dateVal = eventDate.value || (currentLang === 'es' ? 'por definir' : 'TBD');
   const zoneVal = eventZone.value.trim() || (currentLang === 'es' ? 'por definir' : 'TBD');
