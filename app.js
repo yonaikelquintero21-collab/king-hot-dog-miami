@@ -703,6 +703,9 @@ document.getElementById('occasionGrid')?.addEventListener('click', (e) => {
   updateCateringQuote();
 });
 
+if (eventDate) {
+  eventDate.min = new Date().toISOString().split('T')[0];
+}
 guestsSlider?.addEventListener('input', updateCateringQuote);
 eventDate?.addEventListener('input', updateCateringQuote);
 eventZone?.addEventListener('input', updateCateringQuote);

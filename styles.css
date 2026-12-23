@@ -2870,13 +2870,17 @@ button {
 
 .builder-input {
   width: 100%;
+  min-height: 46px;
   padding: 0.65rem 0.8rem;
   border-radius: 10px;
   border: 2px solid var(--color-van-ink);
   background: #fff;
   font-family: inherit;
   font-size: 0.95rem;
+  line-height: 1.2;
   color: var(--color-van-ink);
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .builder-submit {
