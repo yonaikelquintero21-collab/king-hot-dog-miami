@@ -102,22 +102,22 @@ const MENU_ITEMS = [
 ];
 
 const ZONES = [
-  { name: 'Cutler Bay', time: '5 min', dist: '1 mi', x: 154.5, y: 378.6, anchor: 'start', lx: 160.5, ly: 382.1 },
-  { name: 'Palmetto Bay', time: '12 min', dist: '4 mi', x: 178.2, y: 336.6, anchor: 'start', lx: 184.2, ly: 340.1 },
-  { name: 'Pinecrest', time: '18 min', dist: '8 mi', x: 192.7, y: 294.7, anchor: 'start', lx: 198.7, ly: 302.2 },
-  { name: 'Kendall', time: '20 min', dist: '9 mi', x: 184.5, y: 283.7, anchor: 'end', lx: 178.5, ly: 284.2 },
-  { name: 'West Kendall', time: '24 min', dist: '11 mi', x: 90.9, y: 293.8, anchor: 'end', lx: 84.9, ly: 297.3 },
-  { name: 'Homestead', time: '22 min', dist: '12 mi', x: 39.1, y: 476.2, anchor: 'start', lx: 45.1, ly: 477.7 },
-  { name: 'Florida City', time: '26 min', dist: '14 mi', x: 37.3, y: 494.5, anchor: 'start', lx: 43.3, ly: 501 },
-  { name: 'South Miami', time: '25 min', dist: '12 mi', x: 206.4, y: 258.2, anchor: 'start', lx: 212.4, ly: 261.7 },
-  { name: 'Coral Gables', time: '32 min', dist: '15 mi', x: 229.1, y: 245.4, anchor: 'start', lx: 235.1, ly: 248.9 },
-  { name: 'Westchester', time: '30 min', dist: '14 mi', x: 175.5, y: 214.4, anchor: 'start', lx: 181.5, ly: 217.9 },
-  { name: 'Little Havana', time: '38 min', dist: '17 mi', x: 273.6, y: 204.4, anchor: 'end', lx: 267.6, ly: 204.9 },
-  { name: 'Brickell', time: '40 min', dist: '18 mi', x: 298.2, y: 209.8, anchor: 'start', lx: 304.2, ly: 220.3 },
-  { name: 'Doral', time: '49 min', dist: '20 mi', x: 150, y: 156, anchor: 'start', lx: 156, ly: 159.5 },
-  { name: 'Hialeah', time: '45 min', dist: '22 mi', x: 220, y: 121.3, anchor: 'start', lx: 226, ly: 124.8 },
-  { name: 'Wynwood', time: '42 min', dist: '20 mi', x: 291.8, y: 172.4, anchor: 'end', lx: 285.8, ly: 175.9 },
-  { name: 'Miami Beach', time: '48 min', dist: '24 mi', x: 352.7, y: 182.5, anchor: 'end', lx: 346.7, ly: 186 }
+  { name: 'Cutler Bay', time: '10 min', dist: '2 mi', x: 154.5, y: 378.6, anchor: 'start', lx: 160.5, ly: 382.1, route: 'M139.1 362.2 Q143.8 373.2 154.5 378.6' },
+  { name: 'Palmetto Bay', time: '15 min', dist: '4 mi', x: 178.2, y: 336.6, anchor: 'start', lx: 184.2, ly: 340.1, route: 'M139.1 362.2 Q163.3 356.4 178.2 336.6' },
+  { name: 'Pinecrest', time: '23 min', dist: '8 mi', x: 192.7, y: 294.7, anchor: 'start', lx: 198.7, ly: 302.2, route: 'M139.1 362.2 Q178.0 338.1 192.7 294.7' },
+  { name: 'Kendall', time: '24 min', dist: '9 mi', x: 184.5, y: 283.7, anchor: 'end', lx: 178.5, ly: 284.2, route: 'M139.1 362.2 Q175.9 331.1 184.5 283.7' },
+  { name: 'West Kendall', time: '23 min', dist: '8 mi', x: 90.9, y: 293.8, anchor: 'end', lx: 84.9, ly: 297.3, route: 'M139.1 362.2 Q127.3 319.3 90.9 293.8' },
+  { name: 'Homestead', time: '36 min', dist: '14 mi', x: 39.1, y: 476.2, anchor: 'start', lx: 45.1, ly: 477.7, route: 'M139.1 362.2 Q68.6 401.2 39.1 476.2' },
+  { name: 'Florida City', time: '39 min', dist: '16 mi', x: 37.3, y: 494.5, anchor: 'start', lx: 43.3, ly: 501, route: 'M139.1 362.2 Q64.4 410.0 37.3 494.5' },
+  { name: 'South Miami', time: '31 min', dist: '12 mi', x: 206.4, y: 258.2, anchor: 'start', lx: 212.4, ly: 261.7, route: 'M139.1 362.2 Q191.5 322.3 206.4 258.2' },
+  { name: 'Coral Gables', time: '32 min', dist: '15 mi', x: 229.1, y: 245.4, anchor: 'start', lx: 235.1, ly: 248.9, route: 'M139.1 362.2 Q204 316 229.1 245.4' },
+  { name: 'Westchester', time: '30 min', dist: '14 mi', x: 175.5, y: 214.4, anchor: 'start', lx: 181.5, ly: 217.9, route: 'M139.1 362.2 Q178 292 175.5 214.4' },
+  { name: 'Little Havana', time: '38 min', dist: '17 mi', x: 273.6, y: 204.4, anchor: 'end', lx: 267.6, ly: 204.9, route: 'M139.1 362.2 Q226 298 273.6 204.4' },
+  { name: 'Brickell', time: '40 min', dist: '18 mi', x: 298.2, y: 209.8, anchor: 'start', lx: 304.2, ly: 220.3, route: 'M139.1 362.2 Q240 302 298.2 209.8' },
+  { name: 'Doral', time: '49 min', dist: '20 mi', x: 150, y: 156, anchor: 'start', lx: 156, ly: 159.5, route: 'M139.1 362.2 Q168 260 150 156' },
+  { name: 'Hialeah', time: '45 min', dist: '22 mi', x: 220, y: 121.3, anchor: 'start', lx: 226, ly: 124.8, route: 'M139.1 362.2 Q205 250 220 121.3' },
+  { name: 'Wynwood', time: '42 min', dist: '20 mi', x: 291.8, y: 172.4, anchor: 'end', lx: 285.8, ly: 175.9, route: 'M139.1 362.2 Q240 282 291.8 172.4' },
+  { name: 'Miami Beach', time: '48 min', dist: '24 mi', x: 352.7, y: 182.5, anchor: 'end', lx: 346.7, ly: 186, route: 'M139.1 362.2 Q265 292 352.7 182.5' }
 ];
 
 const I18N = {
@@ -347,7 +347,7 @@ const I18N = {
 
 let currentLang = 'es';
 let currentCategory = 'all';
-let selectedZone = ZONES.find((z) => z.name === 'Doral') || ZONES[0];
+let selectedZone = ZONES[0];
 let selectedOccasion = 'Cumpleaños';
 
 /* DOM Elements */
@@ -358,9 +358,11 @@ const zoneSearch = document.getElementById('zoneSearch');
 const zoneResultTitle = document.getElementById('zoneResultTitle');
 const zoneResultMeta = document.getElementById('zoneResultMeta');
 const zoneWaBtn = document.getElementById('zoneWaBtn');
+const zoneWaText = document.getElementById('zoneWaText');
 const mapCityPins = document.getElementById('mapCityPins');
 const mapMiniVan = document.getElementById('mapMiniVan');
 const mapRouteLine = document.getElementById('mapRouteLine');
+let mapAnimFrame = null;
 const guestsSlider = document.getElementById('guestsSlider');
 const guestsCount = document.getElementById('guestsCount');
 const guestsCalc = document.getElementById('guestsCalc');
@@ -517,24 +519,54 @@ function renderZones(filter = '') {
   `).join('');
 }
 
-function updateZoneDisplay() {
+function updateZoneDisplay(animate = true) {
   const isEs = currentLang === 'es';
   zoneResultTitle.textContent = isEs ? '¡SÍ LLEGAMOS!' : 'YES, WE DELIVER!';
   zoneResultMeta.textContent = isEs
-    ? `${selectedZone.name} · aprox. ${selectedZone.time} desde Cutler Bay (${selectedZone.dist})`
-    : `${selectedZone.name} · approx. ${selectedZone.time} from Cutler Bay (${selectedZone.dist})`;
-  zoneWaBtn.textContent = isEs ? `Pedir a ${selectedZone.name}` : `Order to ${selectedZone.name}`;
+    ? `${selectedZone.name} · ~${selectedZone.time} desde Cutler Bay (${selectedZone.dist})`
+    : `${selectedZone.name} · ~${selectedZone.time} from Cutler Bay (${selectedZone.dist})`;
+  if (zoneWaText) {
+    zoneWaText.textContent = isEs ? `Pedir a ${selectedZone.name}` : `Order to ${selectedZone.name}`;
+  }
   const msg = encodeURIComponent(
     isEs
-      ? `Hola King Hot Dog, quiero hacer un pedido a ${selectedZone.name}`
-      : `Hi King Hot Dog, I want to place an order to ${selectedZone.name}`
+      ? `¡Hola King Hot Dog! Estoy en ${selectedZone.name} y quiero pedir 🌭`
+      : `Hi King Hot Dog! I'm in ${selectedZone.name} and want to order 🌭`
   );
   zoneWaBtn.href = `${WA_BASE}${msg}`;
 
-  mapRouteLine.setAttribute('x2', selectedZone.x);
-  mapRouteLine.setAttribute('y2', selectedZone.y);
-  mapMiniVan?.setAttribute('transform', `translate(${selectedZone.x} ${selectedZone.y})`);
   renderMapPins();
+
+  if (!mapRouteLine || !mapMiniVan) return;
+  mapRouteLine.setAttribute('d', selectedZone.route);
+  const totalLen = mapRouteLine.getTotalLength();
+
+  if (mapAnimFrame) cancelAnimationFrame(mapAnimFrame);
+
+  if (!animate || !totalLen) {
+    mapRouteLine.style.strokeDasharray = 'none';
+    mapRouteLine.style.strokeDashoffset = '0';
+    mapMiniVan.setAttribute('transform', `translate(${selectedZone.x} ${selectedZone.y})`);
+    return;
+  }
+
+  mapRouteLine.style.strokeDasharray = `${totalLen}`;
+  mapRouteLine.style.strokeDashoffset = `${totalLen}`;
+
+  const duration = 950;
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const dist = totalLen * eased;
+    mapRouteLine.style.strokeDashoffset = `${totalLen - dist}`;
+    const pt = mapRouteLine.getPointAtLength(dist);
+    mapMiniVan.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+    if (t < 1) {
+      mapAnimFrame = requestAnimationFrame(step);
+    }
+  }
+  mapAnimFrame = requestAnimationFrame(step);
 }
 
 zonePills?.addEventListener('click', (e) => {
