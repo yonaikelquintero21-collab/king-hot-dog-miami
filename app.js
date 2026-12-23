@@ -110,7 +110,7 @@ const MENU_ITEMS = [
     descEn: 'Grilled picanha steak, grilled chicken, chorizo, fresh salad (lettuce & tomato) & French fries.',
     price: '$22',
     appPrice: '$26.40',
-    img: './img/parrilla.webp?v=3'
+    img: './img/parrilla.webp?v=4'
   }
 ];
 
