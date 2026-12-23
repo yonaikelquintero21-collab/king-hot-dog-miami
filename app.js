@@ -23,10 +23,10 @@ const MENU_ITEMS = [
     category: 'perros',
     titleEs: 'PERRO ESPECIAL',
     titleEn: 'SPECIAL HOT DOG',
-    descEs: 'Salchicha, repollo, papitas finas, carne, pollo, jamón, queso y salsas.',
-    descEn: 'Frankfurter, cabbage, shoestring potatoes, steak, chicken, ham, cheese & sauces.',
-    price: '$13',
-    appPrice: '$15.60',
+    descEs: 'Pan, salchicha, repollo, papitas finas, carne, pollo, jamón, queso y salsas.',
+    descEn: 'Bun, frankfurter, cabbage, shoestring potatoes, steak, chicken, ham, cheese & sauces.',
+    price: '$14',
+    appPrice: '$16.80',
     img: './img/perro-especial.webp'
   },
   {
@@ -36,8 +36,8 @@ const MENU_ITEMS = [
     titleEn: 'CLASSIC BURGER',
     descEs: 'Carne Angus de 8 oz, tomate, lechuga, cebolla, repollo, papitas finas, queso, jamón y salsas.',
     descEn: '8 oz Angus beef, tomato, lettuce, onion, cabbage, shoestring potatoes, cheese, ham & sauces.',
-    price: '$13',
-    appPrice: '$15.60',
+    price: '$14',
+    appPrice: '$16.80',
     img: './img/burger.webp'
   },
   {
@@ -47,10 +47,10 @@ const MENU_ITEMS = [
     badgeEn: 'FOR THE BRAVE',
     titleEs: 'HAMBURGUESA ESPECIAL',
     titleEn: 'SPECIAL BURGER',
-    descEs: '4 proteínas: Angus 8 oz, milanesa de pollo, chuleta ahumada y huevo, con jamón, queso y todo lo demás.',
-    descEn: '4 proteins: 8 oz Angus, breaded chicken, smoked pork chop & egg, with ham, cheese & the works.',
-    price: '$18',
-    appPrice: '$21.60',
+    descEs: 'Tomate, lechuga, cebolla, repollo, papitas finas, carne Angus 8 oz, milanesa de pollo, chuleta ahumada, huevo, jamón, queso y salsas.',
+    descEn: 'Tomato, lettuce, onion, cabbage, shoestring potatoes, 8 oz Angus, breaded chicken, smoked chop, egg, ham, cheese & sauces.',
+    price: '$19',
+    appPrice: '$22.80',
     img: './img/burger-especial.webp'
   },
   {
@@ -60,10 +60,10 @@ const MENU_ITEMS = [
     badgeEn: '30 CM',
     titleEs: 'PEPITO',
     titleEn: 'VENEZUELAN PEPITO',
-    descEs: 'Pan de 30 cm con lomito de res, pollo y chuleta ahumada a la plancha, jamón, queso amarillo, pecorino y salsas.',
-    descEn: '30 cm sub with grilled steak, chicken & smoked chop, ham, yellow cheese, pecorino & sauces.',
-    price: '$18',
-    appPrice: '$21.60',
+    descEs: 'Pan de 30 cm, tomate, lechuga, cebolla, repollo, papitas finas, lomito de res, pollo y chuleta a la plancha, jamón, queso amarillo, pecorino y salsas.',
+    descEn: '30 cm roll, tomato, lettuce, onion, cabbage, shoestring potatoes, grilled steak, chicken & chop, ham, yellow cheese, pecorino & sauces.',
+    price: '$19',
+    appPrice: '$22.80',
     img: './img/pepito.webp'
   },
   {
@@ -93,10 +93,10 @@ const MENU_ITEMS = [
     category: 'picar',
     titleEs: 'SALCHIPAPAS',
     titleEn: 'SALCHIPAPAS',
-    descEs: 'Papas fritas crujientes con salchichas picadas, queso rallado y lluvia de salsas de la casa.',
-    descEn: 'Crispy golden fries topped with sliced sausages, shredded cheese & a generous drizzle of house sauces.',
-    price: '$12',
-    appPrice: '$14.50',
+    descEs: 'Papas fritas, salchichas, mayonesa, ketchup y mostaza.',
+    descEn: 'Crispy fries, sliced sausages, mayo, ketchup & mustard.',
+    price: '$14',
+    appPrice: '$16.80',
     img: './img/salchipapas.webp'
   }
 ];
@@ -189,7 +189,7 @@ const I18N = {
     catPepitos: 'Pepitos',
     catCachapas: 'Cachapas',
     catPicar: 'Para picar',
-    drinksBanner: 'Bebidas · $2–3 · Frescolita, Maltín Polar, Coca-Cola, Fanta y Sprite · Chicha venezolana 16 oz',
+    drinksBanner: 'Bebidas · $2–3 · Coca-Cola, Fanta Naranja, Sprite, Frescolita y Maltín Polar · Chicha venezolana 16 oz ($10)',
     tueEyebrow: 'Todos los martes',
     tueTitle: '¿Vas a pelar esa ganga?',
     tueItem1: '2 hamburguesas de carne o pollo',
@@ -307,7 +307,7 @@ const I18N = {
     catPepitos: 'Pepitos',
     catCachapas: 'Cachapas',
     catPicar: 'Sides',
-    drinksBanner: 'Drinks · $2–3 · Frescolita, Maltín Polar, Coca-Cola, Fanta & Sprite · Venezuelan Chicha 16 oz',
+    drinksBanner: 'Drinks · $2–3 · Coca-Cola, Fanta Orange, Sprite, Frescolita & Maltín Polar · Venezuelan Chicha 16 oz ($10)',
     tueEyebrow: 'Every Tuesday',
     tueTitle: 'Don’t miss this deal',
     tueItem1: '2 beef or chicken burgers',
